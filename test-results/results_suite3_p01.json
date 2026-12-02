@@ -1,0 +1,100 @@
+[
+ {
+  "id": "P1",
+  "name": "No STRONG/MODERATE/WEAK/NOT-RELEVANT wording on pre-Evaluation screens (page body, drawer closed)",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "P1b",
+  "name": "No weight badges on tray items or board nodes before Evaluation",
+  "result": "PASS",
+  "detail": "0",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "P2a",
+  "name": "Drawer contains no weight words (STRONG/MODERATE/WEAK/NOT RELEVANT) before Evaluation",
+  "result": "FAIL",
+  "detail": "['art-cart']",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "P2",
+  "name": "Drawer shows no relevance-judging LIMIT / investigator-note section before Evaluation",
+  "result": "FAIL",
+  "detail": "drawers still showing a LIMIT section: ['art-cart', 'art-checkout-ui', 'art-checkout-final', 'art-summary-total', 'art-analytics-drop', 'art-feedback-price', 'art-feedback-type', 'art-feedback-visual']",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "P3",
+  "name": "OPEN/CLOSED ticket status badges absent",
+  "result": "FAIL",
+  "detail": "drawers still showing status: ['art-feedback-price', 'art-feedback-type', 'art-feedback-visual']",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "P4",
+  "name": "Evidence Review appears only at Evaluation and lists 8 reviewed items with text+symbol tags",
+  "result": "PASS",
+  "detail": "cards=8",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "P5",
+  "name": "Changing the hypothesis invalidates dependent downstream submission/evaluation state",
+  "result": "FAIL",
+  "detail": "after hypothesis A\u2192B: interventionSubmitted=True; evaluation still shown=True",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "P1",
+  "name": "No STRONG/MODERATE/WEAK/NOT-RELEVANT wording on pre-Evaluation screens (page body, drawer closed)",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "P1b",
+  "name": "No weight badges on tray items or board nodes before Evaluation",
+  "result": "PASS",
+  "detail": "0",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "P2a",
+  "name": "Drawer contains no weight words (STRONG/MODERATE/WEAK/NOT RELEVANT) before Evaluation",
+  "result": "FAIL",
+  "detail": "['art-cart']",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "P2",
+  "name": "Drawer shows no relevance-judging LIMIT / investigator-note section before Evaluation",
+  "result": "FAIL",
+  "detail": "drawers still showing a LIMIT section: ['art-cart', 'art-checkout-ui', 'art-checkout-final', 'art-summary-total', 'art-analytics-drop', 'art-feedback-price', 'art-feedback-type', 'art-feedback-visual']",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "P3",
+  "name": "OPEN/CLOSED ticket status badges absent",
+  "result": "FAIL",
+  "detail": "drawers still showing status: ['art-feedback-price', 'art-feedback-type', 'art-feedback-visual']",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "P4",
+  "name": "Evidence Review appears only at Evaluation and lists 8 reviewed items with text+symbol tags",
+  "result": "PASS",
+  "detail": "cards=8",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "P5",
+  "name": "Changing the hypothesis invalidates dependent downstream submission/evaluation state",
+  "result": "FAIL",
+  "detail": "after hypothesis A\u2192B: interventionSubmitted=True; evaluation still shown=False",
+  "env": "desktop-AR"
+ }
+]

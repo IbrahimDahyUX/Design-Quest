@@ -1,0 +1,226 @@
+[
+ {
+  "id": "R1",
+  "name": "Inspect + collect all 8 artifacts across 5 locations",
+  "result": "PASS",
+  "detail": "['ev-cart', 'rh-ui', 'ev-checkout', 'ev-summary', 'ev-analytics', 'ev-feedback', 'rh-typography', 'rh-visual']",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "R2",
+  "name": "CRD 3\u21920: 3 sources (purchase path, analytics, feedback) each charged exactly once; revisiting cart/checkout/summary is free",
+  "result": "PASS",
+  "detail": "CRD read after opening each location=[('cart', 2), ('checkout', 2), ('summary', 2), ('analytics', 1), ('feedback', 0)]; the purchase path (cart/checkout/summary) is ONE source charged once; final=0",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "R2b",
+  "name": "Re-inspecting an already-opened source is free",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "R6",
+  "name": "Collected items, CRD and inspected sources persist after reload",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "R7",
+  "name": "Drawer content localised (AR contains Arabic; EN has no Arabic) and no 'undefined'",
+  "result": "PASS",
+  "detail": "INSPECTION \u00d7 Ticket \u2014 final price T-01 OPEN Final price was ",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "R9",
+  "name": "No console errors in resources flow",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "R1",
+  "name": "Inspect + collect all 8 artifacts across 5 locations",
+  "result": "PASS",
+  "detail": "['ev-cart', 'rh-ui', 'ev-checkout', 'ev-summary', 'ev-analytics', 'ev-feedback', 'rh-typography', 'rh-visual']",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "R2",
+  "name": "CRD 3\u21920: 3 sources (purchase path, analytics, feedback) each charged exactly once; revisiting cart/checkout/summary is free",
+  "result": "PASS",
+  "detail": "CRD read after opening each location=[('cart', 2), ('checkout', 2), ('summary', 2), ('analytics', 1), ('feedback', 0)]; the purchase path (cart/checkout/summary) is ONE source charged once; final=0",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "R2b",
+  "name": "Re-inspecting an already-opened source is free",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "R6",
+  "name": "Collected items, CRD and inspected sources persist after reload",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "R7",
+  "name": "Drawer content localised (AR contains Arabic; EN has no Arabic) and no 'undefined'",
+  "result": "PASS",
+  "detail": "\u0644\u0648\u062d\u0629 \u0627\u0644\u0641\u062d\u0635 \u00d7 \u062a\u0630\u0643\u0631\u0629 \u2014 \u0627\u0644\u0633\u0639\u0631 \u0627\u0644\u0646\u0647\u0627\u0626\u064a T-01 \u0645\u0641\u062a\u0648\u062d\u0629 \u0627\u0644\u0633\u0639\u0631 \u0627\u0644\u0646\u0647\u0627\u0626\u064a",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "R9",
+  "name": "No console errors in resources flow",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "R1",
+  "name": "Inspect + collect all 8 artifacts across 5 locations",
+  "result": "PASS",
+  "detail": "['ev-cart', 'rh-ui', 'ev-checkout', 'ev-summary', 'ev-analytics', 'ev-feedback', 'rh-typography', 'rh-visual']",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "R2",
+  "name": "CRD 3\u21920: 3 sources (purchase path, analytics, feedback) each charged exactly once; revisiting cart/checkout/summary is free",
+  "result": "PASS",
+  "detail": "CRD read after opening each location=[('cart', 2), ('checkout', 2), ('summary', 2), ('analytics', 1), ('feedback', 0)]; the purchase path (cart/checkout/summary) is ONE source charged once; final=0",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "R2b",
+  "name": "Re-inspecting an already-opened source is free",
+  "result": "PASS",
+  "detail": "",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "R6",
+  "name": "Collected items, CRD and inspected sources persist after reload",
+  "result": "PASS",
+  "detail": "",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "R7",
+  "name": "Drawer content localised (AR contains Arabic; EN has no Arabic) and no 'undefined'",
+  "result": "PASS",
+  "detail": "INSPECTION \u00d7 Ticket \u2014 final price T-01 OPEN Final price was ",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "R9",
+  "name": "No console errors in resources flow",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "R1",
+  "name": "Inspect + collect all 8 artifacts across 5 locations",
+  "result": "PASS",
+  "detail": "['ev-cart', 'rh-ui', 'ev-checkout', 'ev-summary', 'ev-analytics', 'ev-feedback', 'rh-typography', 'rh-visual']",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "R2",
+  "name": "CRD 3\u21920: 3 sources (purchase path, analytics, feedback) each charged exactly once; revisiting cart/checkout/summary is free",
+  "result": "PASS",
+  "detail": "CRD read after opening each location=[('cart', 2), ('checkout', 2), ('summary', 2), ('analytics', 1), ('feedback', 0)]; the purchase path (cart/checkout/summary) is ONE source charged once; final=0",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "R2b",
+  "name": "Re-inspecting an already-opened source is free",
+  "result": "PASS",
+  "detail": "",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "R6",
+  "name": "Collected items, CRD and inspected sources persist after reload",
+  "result": "PASS",
+  "detail": "",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "R7",
+  "name": "Drawer content localised (AR contains Arabic; EN has no Arabic) and no 'undefined'",
+  "result": "PASS",
+  "detail": "\u0644\u0648\u062d\u0629 \u0627\u0644\u0641\u062d\u0635 \u00d7 \u062a\u0630\u0643\u0631\u0629 \u2014 \u0627\u0644\u0633\u0639\u0631 \u0627\u0644\u0646\u0647\u0627\u0626\u064a T-01 \u0645\u0641\u062a\u0648\u062d\u0629 \u0627\u0644\u0633\u0639\u0631 \u0627\u0644\u0646\u0647\u0627\u0626\u064a",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "R9",
+  "name": "No console errors in resources flow",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "R4",
+  "name": "Leave: item recorded as dismissed and not collected",
+  "result": "PASS",
+  "detail": "dismissed=['rh-typography']",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "R5",
+  "name": "Remove from inventory deletes item, its board placement and its connections",
+  "result": "PASS",
+  "detail": "collected=[] placed=[]",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "R8",
+  "name": "Keyboard-only: open artifact (Enter), collect (Enter), close (Esc)",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "R3",
+  "name": "0 CRD (SEEDED state): uninspected paid source is not opened/charged; Board and Hypothesis routes remain reachable ('credits constrain discovery, not reasoning')",
+  "result": "PASS",
+  "detail": "inspectedSources={} crd=0",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "R4",
+  "name": "Leave: item recorded as dismissed and not collected",
+  "result": "PASS",
+  "detail": "dismissed=['rh-typography']",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "R5",
+  "name": "Remove from inventory deletes item, its board placement and its connections",
+  "result": "PASS",
+  "detail": "collected=[] placed=[]",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "R8",
+  "name": "Keyboard-only: open artifact (Enter), collect (Enter), close (Esc)",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "R3",
+  "name": "0 CRD (SEEDED state): uninspected paid source is not opened/charged; Board and Hypothesis routes remain reachable ('credits constrain discovery, not reasoning')",
+  "result": "PASS",
+  "detail": "inspectedSources={} crd=0",
+  "env": "desktop-AR"
+ }
+]

@@ -1,0 +1,161 @@
+diff -ru a2/ACCOUNT-2-HANDOFF/full-project/css/case001-phase3.css /home/claude/DQ/DESIGN-QUEST-PHASE-1/app/css/case001-phase3.css
+--- a2/ACCOUNT-2-HANDOFF/full-project/css/case001-phase3.css	2026-12-01 04:11:47.000000000 +0000
++++ /home/claude/DQ/DESIGN-QUEST-PHASE-1/app/css/case001-phase3.css	2026-12-01 21:55:30.929242490 +0000
+@@ -625,3 +625,7 @@
+   .bnode { width: 44%; max-width: 44%; }
+   .boardcanvas { min-height: 640px; }
+ }
++
++/* ---- Merge: Board requirement status (≥1 explained connection before Hypothesis) ---- */
++.boardreq { color: var(--crisp-linen, #F0E8D8); opacity: 0.85; }
++.boardreq.is-met { color: var(--steel-teal-light, #9FD0DC); opacity: 1; }
+diff -ru a2/ACCOUNT-2-HANDOFF/full-project/index.html /home/claude/DQ/DESIGN-QUEST-PHASE-1/app/index.html
+--- a2/ACCOUNT-2-HANDOFF/full-project/index.html	2026-12-01 21:32:43.000000000 +0000
++++ /home/claude/DQ/DESIGN-QUEST-PHASE-1/app/index.html	2026-12-01 21:55:30.946305273 +0000
+@@ -14,7 +14,7 @@
+   <link rel="stylesheet" href="css/quest.css?v=3" />
+   <link rel="stylesheet" href="css/case001.css?v=1" />
+   <link rel="stylesheet" href="css/case001-recovery.css?v=9" />
+-  <link rel="stylesheet" href="css/case001-phase3.css?v=7" />
++  <link rel="stylesheet" href="css/case001-phase3.css?v=8" />
+   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23D97724'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%23231C16'%3EDQ%3C/text%3E%3C/svg%3E" />
+ </head>
+ <body>
+@@ -22,10 +22,10 @@
+   <style>.skip-link:focus { inset-inline-start: 0; }</style>
+   <div class="shell" id="shell"></div>
+ 
+-  <script src="js/i18n.js?v=11"></script>
++  <script src="js/i18n.js?v=12"></script>
+   <script src="js/ui.js"></script>
+   <script src="js/screens-intro.js"></script>
+-  <script src="js/screens-case.js?v=16"></script>
++  <script src="js/screens-case.js?v=17"></script>
+   <script src="js/screens-product.js"></script>
+   <script src="js/main.js?v=3"></script>
+ </body>
+diff -ru a2/ACCOUNT-2-HANDOFF/full-project/js/i18n.js /home/claude/DQ/DESIGN-QUEST-PHASE-1/app/js/i18n.js
+--- a2/ACCOUNT-2-HANDOFF/full-project/js/i18n.js	2026-12-01 04:07:39.000000000 +0000
++++ /home/claude/DQ/DESIGN-QUEST-PHASE-1/app/js/i18n.js	2026-12-01 21:55:23.251579327 +0000
+@@ -530,6 +530,8 @@
+         toHypothesis: "Continue to Hypothesis",
+         needOne: "Collect at least one item before continuing.",
+         thinWarning: "Your evidence base is thin. You can continue, but the evaluation will say so.",
++        connReq: "To continue: connect at least two pieces of evidence and write a note explaining why they belong together.",
++        connReqMet: "Requirement met: at least one connection with an explanatory note.",
+         backInvestigation: "Back to investigation",
+         sourceLabel: "Source",
+         sourceBadge: "UNVERIFIED",
+@@ -577,6 +579,7 @@
+         noCollected: "No evidence collected.",
+         submit: "Continue to Connection Check",
+         errHypo: "Choose one hypothesis.",
++        needConn: "Back to the board first: connect two pieces of evidence and explain the connection before forming a hypothesis.",
+         errSupport: "Select at least one supporting item.",
+         compare: "BASELINE → NOW",
+         unchanged: "Same as your baseline.",
+@@ -1576,6 +1579,8 @@
+         toHypothesis: "تابع إلى الفرضية",
+         needOne: "اجمع عنصرًا واحدًا على الأقل قبل المتابعة.",
+         thinWarning: "قاعدة أدلتك رقيقة. يمكنك المتابعة، لكن التقييم سيقول ذلك.",
++        connReq: "للمتابعة: اربط بين دليلين على الأقل، واكتب ملاحظة تشرح سبب ارتباطهما.",
++        connReqMet: "تم استيفاء الشرط: لديك رابط واحد على الأقل مع ملاحظة تفسيرية.",
+         backInvestigation: "عودة إلى التحقيق",
+         sourceLabel: "المصدر",
+         sourceBadge: "غير موثّق",
+@@ -1623,6 +1628,7 @@
+         noCollected: "لا أدلة مجمعة.",
+         submit: "تابع إلى فحص الترابط",
+         errHypo: "اختر فرضية واحدة.",
++        needConn: "ارجع إلى اللوحة أولًا: اربط بين دليلين واكتب ملاحظة تشرح الرابط قبل صياغة الفرضية.",
+         errSupport: "اختر عنصرًا داعمًا واحدًا على الأقل.",
+         compare: "خط الأساس → الآن",
+         unchanged: "مثل خط الأساس.",
+diff -ru a2/ACCOUNT-2-HANDOFF/full-project/js/screens-case.js /home/claude/DQ/DESIGN-QUEST-PHASE-1/app/js/screens-case.js
+--- a2/ACCOUNT-2-HANDOFF/full-project/js/screens-case.js	2026-12-01 04:11:47.000000000 +0000
++++ /home/claude/DQ/DESIGN-QUEST-PHASE-1/app/js/screens-case.js	2026-12-01 21:55:30.903996114 +0000
+@@ -85,6 +85,18 @@
+       return inCore && hasStrong;
+     }).length;
+   }
++  /* Case 001 requirement: the Board may proceed to Hypothesis only after at least one
++     connection between two placed pieces of evidence carries an explanatory note.
++     MIN_CONN_NOTE is the single tunable: trimmed note length that counts as an explanation. */
++  const MIN_CONN_NOTE = 3;
++  function explainedConnections() {
++    const s = state();
++    const placed = placedIds();
++    return (s.connections || []).filter((c) =>
++      c && placed.indexOf(c.a) !== -1 && placed.indexOf(c.b) !== -1 &&
++      String(c.note || "").trim().length >= MIN_CONN_NOTE);
++  }
++  function boardReady() { return explainedConnections().length >= 1; }
+   function evalLevels() {
+     const s = state();
+     const items = s.collected;
+@@ -744,6 +756,19 @@
+       return wrap;
+     }
+ 
++    if (!boardReady()) {
++      const wrap = el(`<section class="screen-case"></section>`);
++      wrap.insertAdjacentHTML("afterbegin", caseHeader(t, "#/case-001/board", HP.back));
++      wrap.appendChild(DQ_UI.panel({
++        tone: "slate",
++        brackets: true,
++        inner: `${stageHead(t, HP.stage, HP.title, HP.lede, "hyp-h")}
++          <p class="t-body-m mt-6" role="alert">${HP.needConn}</p>
++          <div class="dossier__cta"><a class="btn" href="#/case-001/board"><span>${HP.back}</span></a></div>`
++      }));
++      return wrap;
++    }
++
+     const hypos = t.case001.hyp.items.map((h) => `
+       <button type="button" class="hypo hypick" data-hypo="${h.letter}" aria-pressed="${s.hypothesis === h.letter}">
+         <span class="hypo__letter" aria-hidden="true">${h.letter}</span>
+@@ -2930,6 +2955,7 @@
+           <button type="button" class="btn" data-board-next ${placed.length ? "" : "disabled"}><span>${B.toHypothesis}</span><span class="btn__arrow">→</span></button>
+           <a class="btn btn--ghost" href="#/case-001/investigation"><span>${B.backInvestigation}</span></a>
+         </div>
++        <p class="t-body-s boardreq mt-3" id="board-req" aria-live="polite">${boardReady() ? B.connReqMet : B.connReq}</p>
+         ${placed.length && placed.length < 3 ? `<p class="t-body-s stage-warn mt-3">${B.thinWarning}</p>` : ""}`
+     });
+ 
+@@ -2987,9 +3013,17 @@
+       const body = wrap.querySelector("[data-tray-body]");
+       if (body) body.innerHTML = trayBodyHTML(t, true);
+     };
++    const refreshGate = () => {
++      const req = wrap.querySelector("#board-req");
++      if (!req) return;
++      const ok = boardReady();
++      req.textContent = ok ? B.connReqMet : B.connReq;
++      req.classList.toggle("is-met", ok);
++    };
+     const refreshConnections = () => {
+       const elList = wrap.querySelector("#conn-list");
+       if (elList) elList.innerHTML = boardConnectionsHTML(t);
++      refreshGate();
+     };
+     const refreshGroups = () => {
+       const elList = wrap.querySelector("#group-list");
+@@ -3154,8 +3188,9 @@
+     const canvasClick = (e) => {
+       const next = e.target.closest("[data-board-next]");
+       if (next) {
+-        if (placedIds().length) location.hash = "#/case-001/hypothesis";
+-        else showMsg(B.emptyCanvas, "warn");
++        if (!placedIds().length) showMsg(B.emptyCanvas, "warn");
++        else if (!boardReady()) { showMsg(B.connReq, "warn"); refreshGate(); }
++        else location.hash = "#/case-001/hypothesis";
+         return;
+       }
+       const mode = e.target.closest(".boardmode[data-mode]");
+@@ -3206,6 +3241,7 @@
+       if (state().connections[i]) {
+         state().connections[i].note = note.value;
+         save();
++        refreshGate();
+       }
+     });
+ 

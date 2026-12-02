@@ -1,0 +1,30 @@
+PASS S1 index.html loads all 4 CSS + 6 JS with HTTP 200 (excluding Google Fonts)
+PASS S2 No console/page errors on first load
+PASS S3 Cache-bust query strings present for modified files (css v8, i18n v12, screens-case v17)
+PASS S4 i18n key parity EN vs AR | EN=1031 AR=1031 missingInAr=[] missingInEn=[]
+PASS S5 Route smoke: 28 routes load without console/page errors
+PASS S6 No horizontal page overflow on any route
+PASS S7 document lang/dir matches language | ['en', 'ltr']
+PASS S5 Route smoke: 28 routes load without console/page errors
+PASS S6 No horizontal page overflow on any route
+PASS S7 document lang/dir matches language | ['ar', 'rtl']
+PASS S5 Route smoke: 28 routes load without console/page errors
+PASS S6 No horizontal page overflow on any route
+PASS S7 document lang/dir matches language | ['en', 'ltr']
+PASS S5 Route smoke: 28 routes load without console/page errors
+PASS S6 No horizontal page overflow on any route
+PASS S7 document lang/dir matches language | ['ar', 'rtl']
+PASS W1 Full journey Entry→Complete by real clicks reaches every stage in order | path=['#/case-001', '#/case-001/baseline', '#/case-001/investigation', '#/case-001/hypothesis', '#/case-001/check', '#/case-001/intervention', '#/case-001/evaluation', '#/case-001/feedback', '#/case-001/transfer', '#/case-001/reflection', '#/case-001/summary', '#/case-001/complete'] completedAt=2026-12-02T04:12:54.142Z
+PASS W2 No console/page errors during full journey
+PASS W3 Completion state recorded (transferDone, interventionSubmitted, 8 collected, ≥1 connection) | collected=8 conns=1
+PASS W1 Full journey Entry→Complete by real clicks reaches every stage in order | path=['#/case-001', '#/case-001/baseline', '#/case-001/investigation', '#/case-001/hypothesis', '#/case-001/check', '#/case-001/intervention', '#/case-001/evaluation', '#/case-001/feedback', '#/case-001/transfer', '#/case-001/reflection', '#/case-001/summary', '#/case-001/complete'] completedAt=2026-12-02T04:13:15.223Z
+PASS W2 No console/page errors during full journey
+PASS W3 Completion state recorded (transferDone, interventionSubmitted, 8 collected, ≥1 connection) | collected=8 conns=1
+PASS W1 Full journey Entry→Complete by real clicks reaches every stage in order | path=['#/case-001', '#/case-001/baseline', '#/case-001/investigation', '#/case-001/hypothesis', '#/case-001/check', '#/case-001/intervention', '#/case-001/evaluation', '#/case-001/feedback', '#/case-001/transfer', '#/case-001/reflection', '#/case-001/summary', '#/case-001/complete'] completedAt=2026-12-02T04:13:45.455Z
+PASS W2 No console/page errors during full journey
+PASS W3 Completion state recorded (transferDone, interventionSubmitted, 8 collected, ≥1 connection) | collected=8 conns=1
+PASS W1 Full journey Entry→Complete by real clicks reaches every stage in order | path=['#/case-001', '#/case-001/baseline', '#/case-001/investigation', '#/case-001/hypothesis', '#/case-001/check', '#/case-001/intervention', '#/case-001/evaluation', '#/case-001/feedback', '#/case-001/transfer', '#/case-001/reflection', '#/case-001/summary', '#/case-001/complete'] completedAt=2026-12-02T04:14:12.161Z
+PASS W2 No console/page errors during full journey
+PASS W3 Completion state recorded (transferDone, interventionSubmitted, 8 collected, ≥1 connection) | collected=8 conns=1
+
+suite1: 28 pass / 28

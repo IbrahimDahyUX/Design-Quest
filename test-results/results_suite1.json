@@ -1,0 +1,198 @@
+[
+ {
+  "id": "S1",
+  "name": "index.html loads all 4 CSS + 6 JS with HTTP 200 (excluding Google Fonts)",
+  "result": "PASS",
+  "detail": "missing=[]; failed_requests=[]",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "S2",
+  "name": "No console/page errors on first load",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "S3",
+  "name": "Cache-bust query strings present for modified files (css v8, i18n v12, screens-case v17)",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "S4",
+  "name": "i18n key parity EN vs AR",
+  "result": "PASS",
+  "detail": "EN=1031 AR=1031 missingInAr=[] missingInEn=[]",
+  "env": "page-eval"
+ },
+ {
+  "id": "S5",
+  "name": "Route smoke: 28 routes load without console/page errors",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "S6",
+  "name": "No horizontal page overflow on any route",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "S7",
+  "name": "document lang/dir matches language",
+  "result": "PASS",
+  "detail": "['en', 'ltr']",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "S5",
+  "name": "Route smoke: 28 routes load without console/page errors",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "S6",
+  "name": "No horizontal page overflow on any route",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "S7",
+  "name": "document lang/dir matches language",
+  "result": "PASS",
+  "detail": "['ar', 'rtl']",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "S5",
+  "name": "Route smoke: 28 routes load without console/page errors",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "S6",
+  "name": "No horizontal page overflow on any route",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "S7",
+  "name": "document lang/dir matches language",
+  "result": "PASS",
+  "detail": "['en', 'ltr']",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "S5",
+  "name": "Route smoke: 28 routes load without console/page errors",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "S6",
+  "name": "No horizontal page overflow on any route",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "S7",
+  "name": "document lang/dir matches language",
+  "result": "PASS",
+  "detail": "['ar', 'rtl']",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "W1",
+  "name": "Full journey Entry\u2192Complete by real clicks reaches every stage in order",
+  "result": "PASS",
+  "detail": "path=['#/case-001', '#/case-001/baseline', '#/case-001/investigation', '#/case-001/hypothesis', '#/case-001/check', '#/case-001/intervention', '#/case-001/evaluation', '#/case-001/feedback', '#/case-001/transfer', '#/case-001/reflection', '#/case-001/summary', '#/case-001/complete'] completedAt=2026-12-02T04:12:54.142Z",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "W2",
+  "name": "No console/page errors during full journey",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "W3",
+  "name": "Completion state recorded (transferDone, interventionSubmitted, 8 collected, \u22651 connection)",
+  "result": "PASS",
+  "detail": "collected=8 conns=1",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "W1",
+  "name": "Full journey Entry\u2192Complete by real clicks reaches every stage in order",
+  "result": "PASS",
+  "detail": "path=['#/case-001', '#/case-001/baseline', '#/case-001/investigation', '#/case-001/hypothesis', '#/case-001/check', '#/case-001/intervention', '#/case-001/evaluation', '#/case-001/feedback', '#/case-001/transfer', '#/case-001/reflection', '#/case-001/summary', '#/case-001/complete'] completedAt=2026-12-02T04:13:15.223Z",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "W2",
+  "name": "No console/page errors during full journey",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "W3",
+  "name": "Completion state recorded (transferDone, interventionSubmitted, 8 collected, \u22651 connection)",
+  "result": "PASS",
+  "detail": "collected=8 conns=1",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "W1",
+  "name": "Full journey Entry\u2192Complete by real clicks reaches every stage in order",
+  "result": "PASS",
+  "detail": "path=['#/case-001', '#/case-001/baseline', '#/case-001/investigation', '#/case-001/hypothesis', '#/case-001/check', '#/case-001/intervention', '#/case-001/evaluation', '#/case-001/feedback', '#/case-001/transfer', '#/case-001/reflection', '#/case-001/summary', '#/case-001/complete'] completedAt=2026-12-02T04:13:45.455Z",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "W2",
+  "name": "No console/page errors during full journey",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "W3",
+  "name": "Completion state recorded (transferDone, interventionSubmitted, 8 collected, \u22651 connection)",
+  "result": "PASS",
+  "detail": "collected=8 conns=1",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "W1",
+  "name": "Full journey Entry\u2192Complete by real clicks reaches every stage in order",
+  "result": "PASS",
+  "detail": "path=['#/case-001', '#/case-001/baseline', '#/case-001/investigation', '#/case-001/hypothesis', '#/case-001/check', '#/case-001/intervention', '#/case-001/evaluation', '#/case-001/feedback', '#/case-001/transfer', '#/case-001/reflection', '#/case-001/summary', '#/case-001/complete'] completedAt=2026-12-02T04:14:12.161Z",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "W2",
+  "name": "No console/page errors during full journey",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "W3",
+  "name": "Completion state recorded (transferDone, interventionSubmitted, 8 collected, \u22651 connection)",
+  "result": "PASS",
+  "detail": "collected=8 conns=1",
+  "env": "mobile-AR"
+ }
+]
