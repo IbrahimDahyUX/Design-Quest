@@ -5,7 +5,7 @@
 | Path | Bytes | Role | SHA-256 |
 |---|---|---|---|
 | `README.md` | 1,818 | Project root (updated in repo organization) | `b53fe52cda4abff1dd52aa22d6eb088addf5706b3872c3a09d2ab57137578791` |
-| `PROJECT-HANDOFF.md` | 6,556 | Project root (added in repo organization) | `e60408fce2622f89b6f37aca5d5174c479b44ecc52d98b64038769d6542bca91` |
+| `PROJECT-HANDOFF.md` | 6,493 | Project root (added in repo organization) | `e8d8382d88f9aa62c6bace20a8c90257c1e7d2ede6a859796416297a9c0b65e4` |
 | `app/css/case001-phase3.css` | 20,285 | Application (modified in merge) | `3e92ac2211bc1d0d5e30ed95d264b022803a432c65de1525cec96c4405ebff06` |
 | `app/css/case001-recovery.css` | 31,693 | Application (unchanged from Account 1) | `722d2657a4d17cc4ecfafe6b4455635bef82dd9ad9c39e87a151fcc3021d27f5` |
 | `app/css/case001.css` | 14,802 | Application (unchanged from Account 1) | `b87a1aa4a388781d01780c86265d885506cb3b9c560e8cb94c789bf8decf4b02` |

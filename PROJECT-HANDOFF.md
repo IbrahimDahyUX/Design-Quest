@@ -34,7 +34,7 @@ _Single persistent handoff file. Update after every session. Last updated: 2026-
 - Principle text "reveal the full cost before commitment" not in the app (per BASELINE-REPORT) although approved in earlier decisions.
 - Fonts load from Google Fonts (offline layout differs). Guest session still accepted in `main.js` though stage-01 decision says account mandatory for MVP.
 - Unlisted/absent from repo: `docs/FINAL CASE SCRIPT f.pdf`, `reference/Research/*`, `reference/backups/*.zip`, `reference/opencode.json`.
-- **DOCX provenance (verified at closeout):** the four `docs/*.docx` are genuine Word files (valid OOXML zip with `[Content_Types].xml` and `word/document.xml`). The four Project uploads are NOT genuine Word files: they are plain UTF-8 Markdown text saved with a `.docx` extension. **Byte-for-byte equality with the Project uploads is therefore impossible and was not achieved** (sizes/SHA-256 differ). Text content is identical after normalizing markup, whitespace and punctuation spacing (all four); formatting/table fidelity not compared. I did not replace or choose any version. **Unresolved blocker for the owner:** if byte-identical Word originals are required, upload the real `.docx` files to the Project (or confirm the repo copies are the originals).
+- **DOCX provenance (corrected):** the four `docs/*.docx` are genuine Word files (valid OOXML zip with `[Content_Types].xml` and `word/document.xml`; checked by me). The owner independently inspected the four actual DOCX files uploaded to the Project and confirmed they are genuine DOCX files, byte-for-byte identical (same SHA-256) to the repository copies. I could not reproduce that byte comparison myself: the Project-file copies exposed in my sandbox were text renderings, not the uploaded binaries, so my earlier statement that the uploads are Markdown files was wrong and is withdrawn. Text content of those renderings matched the repo files after normalization. No blocker remains on DOCX provenance.
 - Account 1 originals are only partly present; the 4 Case 001 areas (Investigation Resources, Evidence Board, Intervention Lab, Transfer) were not separately worked by Account 2.
 - Cases 006/008/009 still need Source Audit.
 
@@ -43,7 +43,7 @@ _Single persistent handoff file. Update after every session. Last updated: 2026-
 
 ## 8. Decisions requiring user approval
 1. Approve/reject the `evidence/` reorganization and merge of this branch to `main`.
-2. Confirm the repo `docs/*.docx` (genuine Word files) are the canonical originals, or provide the originals (see §6 DOCX provenance).
+2. ~~DOCX canonical version~~ — resolved: repo copies are byte-identical to the Project uploads (owner-verified, see §6).
 3. Board gate threshold (≥3 chars) and Account 2's carried-in choices (KNOWN-ISSUES §C).
 4. Whether editing the Board after submitting should force resubmission.
 5. Approval of Phase 1 / P0-1 (nothing is approved yet).
