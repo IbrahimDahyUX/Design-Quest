@@ -1,10 +1,11 @@
 # FILE-MANIFEST
 
-135 files (this manifest excluded). SHA-256 per file.
+135 files listed historically (this manifest excluded) + 1 added (`PROJECT-HANDOFF.md`) = 136 rows. 128 are present in this repository and re-verified; 8 are NOT PRESENT (marked in the Role column; original hashes kept as historical record). Paths under `evidence/` reflect the repository layout after the organization commit. SHA-256 per file.
 
 | Path | Bytes | Role | SHA-256 |
 |---|---|---|---|
-| `README.md` | 1,619 | Project root | `5eff4ac34ea91b90fb6d5f7ff16769b7635b1a93422269e9fb9105d1574c888a` |
+| `README.md` | 1,818 | Project root (updated in repo organization) | `b53fe52cda4abff1dd52aa22d6eb088addf5706b3872c3a09d2ab57137578791` |
+| `PROJECT-HANDOFF.md` | 6,556 | Project root (added in repo organization) | `e60408fce2622f89b6f37aca5d5174c479b44ecc52d98b64038769d6542bca91` |
 | `app/css/case001-phase3.css` | 20,285 | Application (modified in merge) | `3e92ac2211bc1d0d5e30ed95d264b022803a432c65de1525cec96c4405ebff06` |
 | `app/css/case001-recovery.css` | 31,693 | Application (unchanged from Account 1) | `722d2657a4d17cc4ecfafe6b4455635bef82dd9ad9c39e87a151fcc3021d27f5` |
 | `app/css/case001.css` | 14,802 | Application (unchanged from Account 1) | `b87a1aa4a388781d01780c86265d885506cb3b9c560e8cb94c789bf8decf4b02` |
@@ -18,7 +19,7 @@
 | `app/js/ui.js` | 9,101 | Application (unchanged from Account 1) | `841b205b2eb9e59ee977e279a90e8bcbd5b8f41d97a78721962cc01cd9d9c9d5` |
 | `docs/CHANGELOG.md` | 1,392 | Documentation / report | `00ff384a7826bbc6c7ec4e0ed6fd847762661b609b6c3ace59adf9fb02dc38bd` |
 | `docs/Design System Foundations.docx` | 37,893 | Documentation / report | `dcf4b60bea21c67f71fde4bb44e93b5520bff3034858d22db5fe8b04071eb1fe` |
-| `docs/FINAL CASE SCRIPT f.pdf` | 3,123,368 | Documentation / report | `51d7a97a5791f7763213ba888edb172db00b910c997cb5e5f97798fd907db094` |
+| `docs/FINAL CASE SCRIPT f.pdf` | 3,123,368 | Documentation / report — **NOT PRESENT in this repository (listed historically; hash is of the original file)** | `51d7a97a5791f7763213ba888edb172db00b910c997cb5e5f97798fd907db094` |
 | `docs/FINAL CASE SCRIPT.docx` | 181,773 | Documentation / report | `dce31a72313839c785c7e7ef66f74c3004ca58c8ddfa6ffcf9d3bfd6ddb7ee15` |
 | `docs/Final Product & Experience IA.docx` | 38,423 | Documentation / report | `1e01360add1bdcbe368cd1d47b6b3fa940dc82f38fa01298ef674679c2473dc8` |
 | `docs/KNOWN-ISSUES.md` | 2,713 | Documentation / report | `9dd64b5db70cef4524b62fed04228d5fee670a51acc73b8cc8b70356fcdc6208` |
@@ -131,11 +132,11 @@
 | `evidence/test-scripts/suite3_p01.py` | 3,919 | Evidence | `a38317b74d87a61814d65c6b77599aba328d13b4ec0b9cdf1f3fcbcaab484ead` |
 | `evidence/test-scripts/suite3_resources.py` | 5,679 | Evidence | `c6a4164c7c32dba50c3db973d635a02d1d694167b27cfb8a61ddc9c492b1f491` |
 | `evidence/test-scripts/suite3_transfer.py` | 3,089 | Evidence | `9c37f1eb97d80fc6f60545845e34deab2941ea27ff65a86502d592fedca50ad9` |
-| `reference/Research/5 _______.txt` | 8,589 | Reference (Account 1, preserved) | `57b093e492cdd59481c01f6f3760aec196b5593a7584ece5b545d0f1cba7ba90` |
-| `reference/Research/Deign quest info.png` | 2,134,020 | Reference (Account 1, preserved) | `7b3667520cfff307db8dee9d2b474d9f4c9c982b55ed57a54124a85a4545d267` |
-| `reference/Research/First Prototype/design-quest-v3-final-fixed.zip` | 64,354 | Reference (Account 1, preserved) | `938beef7c1bf0331f31c2dd68183ad2bf4b9bbb22bae73e319866100e38a4338` |
-| `reference/Research/For Case Study/1.txt` | 7,691 | Reference (Account 1, preserved) | `b2d829b319949670c84d9e88e5d38cd6cfd4e3f73ce833484e8fb6363255d062` |
-| `reference/Research/For Case Study/2.txt` | 24,056 | Reference (Account 1, preserved) | `64ce11abcc9803606185c8bc4a82dfeaa0a6fb260a067c46dc6574bbafeef9f6` |
-| `reference/backups/glm-design-quest-build-2026-11-18.zip` | 35,715 | Reference (Account 1, preserved) | `0dcfea1f00d4046ce3ea089894a36ceaa973b99d55161b091aa3298d05553983` |
-| `reference/opencode.json` | 135 | Reference (Account 1, preserved) | `970fcafce78e8ab31be2709d5f31dd28bd33e4ffb803932782d4f657a288630f` |
+| `reference/Research/5 _______.txt` | 8,589 | Reference (Account 1, preserved) — **NOT PRESENT in this repository (listed historically; hash is of the original file)** | `57b093e492cdd59481c01f6f3760aec196b5593a7584ece5b545d0f1cba7ba90` |
+| `reference/Research/Deign quest info.png` | 2,134,020 | Reference (Account 1, preserved) — **NOT PRESENT in this repository (listed historically; hash is of the original file)** | `7b3667520cfff307db8dee9d2b474d9f4c9c982b55ed57a54124a85a4545d267` |
+| `reference/Research/First Prototype/design-quest-v3-final-fixed.zip` | 64,354 | Reference (Account 1, preserved) — **NOT PRESENT in this repository (listed historically; hash is of the original file)** | `938beef7c1bf0331f31c2dd68183ad2bf4b9bbb22bae73e319866100e38a4338` |
+| `reference/Research/For Case Study/1.txt` | 7,691 | Reference (Account 1, preserved) — **NOT PRESENT in this repository (listed historically; hash is of the original file)** | `b2d829b319949670c84d9e88e5d38cd6cfd4e3f73ce833484e8fb6363255d062` |
+| `reference/Research/For Case Study/2.txt` | 24,056 | Reference (Account 1, preserved) — **NOT PRESENT in this repository (listed historically; hash is of the original file)** | `64ce11abcc9803606185c8bc4a82dfeaa0a6fb260a067c46dc6574bbafeef9f6` |
+| `reference/backups/glm-design-quest-build-2026-11-18.zip` | 35,715 | Reference (Account 1, preserved) — **NOT PRESENT in this repository (listed historically; hash is of the original file)** | `0dcfea1f00d4046ce3ea089894a36ceaa973b99d55161b091aa3298d05553983` |
+| `reference/opencode.json` | 135 | Reference (Account 1, preserved) — **NOT PRESENT in this repository (listed historically; hash is of the original file)** | `970fcafce78e8ab31be2709d5f31dd28bd33e4ffb803932782d4f657a288630f` |
 | `serve.ps1` | 1,778 | Project root | `4e911bbeb882a0526428d47c091dfaa2e4db9efa7e4727890b976a1d49d6ac6f` |
