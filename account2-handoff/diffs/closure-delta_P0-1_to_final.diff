@@ -1,0 +1,260 @@
+diff -ruN --strip-trailing-cr ref/P0-1/css/case001-phase3.css app/css/case001-phase3.css
+--- ref/P0-1/css/case001-phase3.css	2026-12-01 21:35:49.972894389 +0000
++++ app/css/case001-phase3.css	2026-12-01 04:11:47.974925911 +0000
+@@ -608,3 +608,20 @@
+ html[dir="rtl"] .evcard2__dl dt { font-family: var(--font-ar); font-size: 12px; letter-spacing: 0.02em; text-transform: none; }
+ .evcard2__dl dd { margin: 2px 0 0; font-size: 14px; line-height: 1.6; }
+ .dim__head .evtag { flex: none; }
++
++
++/* ---- Case 001 interaction pass: Board tray must never slide over Connections / Groups ---- */
++.boardside .traypanel { position: static; }
++.boardside .traypanel .traylist,
++.boardside .traypanel .trayitems { max-height: none; }
++
++/* Transfer: evidence probes (what the simulation actually shows) */
++.tr-probes { margin-top: var(--space-3); display: grid; gap: var(--space-2); }
++.tr-probe { margin: 0; padding: 10px 12px; border-inline-start: 3px solid var(--steel-teal, #3B6E7D); background: rgba(59, 110, 125, 0.12); font-size: 14px; line-height: 1.5; }
++.lab__toggle:disabled { opacity: 0.5; cursor: not-allowed; }
++
++/* Board on phones: two narrow columns so default placement never overlaps */
++@media (max-width: 759px) {
++  .bnode { width: 44%; max-width: 44%; }
++  .boardcanvas { min-height: 640px; }
++}
+diff -ruN --strip-trailing-cr ref/P0-1/index.html app/index.html
+--- ref/P0-1/index.html	2026-12-01 21:35:49.970883695 +0000
++++ app/index.html	2026-12-01 21:32:43.314323273 +0000
+@@ -14,7 +14,7 @@
+   <link rel="stylesheet" href="css/quest.css?v=3" />
+   <link rel="stylesheet" href="css/case001.css?v=1" />
+   <link rel="stylesheet" href="css/case001-recovery.css?v=9" />
+-  <link rel="stylesheet" href="css/case001-phase3.css?v=6" />
++  <link rel="stylesheet" href="css/case001-phase3.css?v=7" />
+   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23D97724'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%23231C16'%3EDQ%3C/text%3E%3C/svg%3E" />
+ </head>
+ <body>
+@@ -22,10 +22,10 @@
+   <style>.skip-link:focus { inset-inline-start: 0; }</style>
+   <div class="shell" id="shell"></div>
+ 
+-  <script src="js/i18n.js?v=10"></script>
++  <script src="js/i18n.js?v=11"></script>
+   <script src="js/ui.js"></script>
+   <script src="js/screens-intro.js"></script>
+-  <script src="js/screens-case.js?v=15"></script>
++  <script src="js/screens-case.js?v=16"></script>
+   <script src="js/screens-product.js"></script>
+   <script src="js/main.js?v=3"></script>
+ </body>
+diff -ruN --strip-trailing-cr ref/P0-1/js/i18n.js app/js/i18n.js
+--- ref/P0-1/js/i18n.js	2026-12-01 21:35:49.973194460 +0000
++++ app/js/i18n.js	2026-12-01 04:07:39.738996456 +0000
+@@ -793,6 +793,15 @@
+           { id: "complaints", label: "Customer complaints about the fee" },
+           { id: "none", label: "Nothing — apply the previous solution" }
+         ],
++        probeTitle: "WHAT THE SIMULATION SHOWS",
++        probes: {
++          timing: "The resort fee first appears at: {{step}}. Before that, only the nightly rate is shown.",
++          abandon: "The scenario states that booking completion drops at the payment step. No rate, sample size, or dataset is supplied.",
++          breakdown: "At payment: room {{room}} + resort fee {{fee}} = {{total}} due.",
++          complaints: "No customer feedback is supplied in this simulation.",
++          none: "Nothing inspected — whether the pattern holds here is still unchecked."
++        },
++        gateHint: "Inspect at least one piece of evidence before testing a change.",
+         rationaleLabel: "WHY?",
+         rationalePh: "I would…",
+         submit: "Submit transfer",
+@@ -1830,6 +1839,15 @@
+           { id: "complaints", label: "شكاوى العملاء بشأن الرسوم" },
+           { id: "none", label: "لا شيء — أطبّق الحل السابق" }
+         ],
++        probeTitle: "ما تعرضه المحاكاة",
++        probes: {
++          timing: "تظهر رسوم المنتجع أول مرة عند: {{step}}. قبل ذلك يظهر سعر الليلة فقط.",
++          abandon: "ينص السيناريو على أن إكمال الحجز ينخفض عند خطوة الدفع. لا يوجد معدل ولا حجم عينة ولا بيانات.",
++          breakdown: "عند الدفع: الغرفة {{room}} + رسوم المنتجع {{fee}} = {{total}} مستحق.",
++          complaints: "لا توجد ملاحظات عملاء في هذه المحاكاة.",
++          none: "لم تفحص أي شيء — ما إذا كان النمط ينطبق هنا ما زال غير متحقَّق منه."
++        },
++        gateHint: "افحص دليلاً واحدًا على الأقل قبل تجربة أي تغيير.",
+         rationaleLabel: "لماذا؟",
+         rationalePh: "سأقوم بـ…",
+         submit: "أرسل قرار النقل",
+diff -ruN --strip-trailing-cr ref/P0-1/js/screens-case.js app/js/screens-case.js
+--- ref/P0-1/js/screens-case.js	2026-12-01 21:35:49.974769921 +0000
++++ app/js/screens-case.js	2026-12-01 04:11:47.974463484 +0000
+@@ -1093,6 +1093,14 @@
+       if (cur < 0 || cur > max) cur = 0;
+       s.interventionLabStep = cur;
+ 
++      /* a test counts only after every step of this variant has been viewed */
++      if (!Array.isArray(s.interventionVisited)) s.interventionVisited = [];
++      if (s.interventionVisited.indexOf(keys[cur]) === -1) s.interventionVisited.push(keys[cur]);
++      if (!s.interventionTested && keys.every((k) => s.interventionVisited.indexOf(k) !== -1)) {
++        s.interventionTested = true;
++      }
++      save();
++
+       labPath.innerHTML = keys.map((k, i) => `
+         <button type="button" class="lab__step${i === cur ? " is-current" : ""}${i < cur ? " is-done" : ""}" data-lab-step="${i}" aria-current="${i === cur ? "step" : "false"}">
+           <em>${i + 1}</em><span>${stepName(k)}</span>
+@@ -1112,15 +1120,10 @@
+       labApplied.textContent = !chosen ? L.baseline : (s.intervention === "other" ? L.otherNote : chosen.effect);
+     }
+ 
+-    const markTested = () => {
+-      if (!s.interventionTested) { s.interventionTested = true; save(); }
+-    };
+-
+     labPath.addEventListener("click", (e) => {
+       const b = e.target.closest("[data-lab-step]");
+       if (!b) return;
+       s.interventionLabStep = Number(b.dataset.labStep) || 0;
+-      if (s.interventionLabStep >= stepKeys().length - 1) markTested();
+       save();
+       renderLab();
+     });
+@@ -1128,7 +1131,6 @@
+       const max = stepKeys().length - 1;
+       if (s.interventionLabStep >= max) return;
+       s.interventionLabStep += 1;
+-      if (s.interventionLabStep >= max) markTested();
+       save();
+       renderLab();
+     });
+@@ -1147,6 +1149,8 @@
+       s.intervention = o.dataset.int;
+       s.interventionLabStep = 0;
+       s.interventionTested = false;
++      s.interventionVisited = [];
++      s.interventionSubmitted = false; /* a different intervention must be re-tested and re-submitted */
+       save();
+       renderLab();
+       const ow = wrap.querySelector("#other-wrap");
+@@ -1479,6 +1483,7 @@
+           <div class="t-mono-label" style="color:#8A4A10">${X.evidenceLabel}</div>
+           <p class="t-body-s mt-2" style="color:rgba(42,38,33,.65)">${X.evidenceHint}</p>
+           <div class="supportgrid">${evOpts}</div>
++          <div class="tr-probes" id="tr-probes" aria-live="polite"></div>
+         </div>
+         <div class="mt-5">
+           <label class="t-mono-label" style="color:#8A4A10" for="transfer-note">${X.rationaleLabel}</label>
+@@ -1509,6 +1514,14 @@
+       if (cur < 0 || cur > max) cur = 0;
+       s.transferLabStep = cur;
+ 
++      /* baseline credit: every step of the CURRENT (unchanged) flow must be viewed */
++      if (!applied()) {
++        if (!Array.isArray(s.transferVisited)) s.transferVisited = [];
++        if (s.transferVisited.indexOf(hKeys[cur]) === -1) s.transferVisited.push(hKeys[cur]);
++        if (!s.transferTested && hKeys.every((k) => s.transferVisited.indexOf(k) !== -1)) s.transferTested = true;
++        save();
++      }
++
+       hPath.innerHTML = hKeys.map((k, i) => `
+         <button type="button" class="lab__step${i === cur ? " is-current" : ""}${i < cur ? " is-done" : ""}" data-lab-step="${i}" aria-current="${i === cur ? "step" : "false"}">
+           <em>${i + 1}</em><span>${hName[k]}</span>
+@@ -1516,7 +1529,7 @@
+ 
+       hView.innerHTML = bookingHTML(hKeys[cur]);
+ 
+-      hRead.innerHTML = `<span class="lab__count">${fill(X.firstVisible, { step: applied() ? hName.browse : hName.pay })}</span><span class="lab__verdict${applied() ? " is-good" : ""}">${applied() ? X.feeEarly : X.feeLate}</span>`;
++      hRead.innerHTML = `<span class="lab__count">${fill(X.firstVisible, { step: applied() ? hName.browse : hName.pay })}</span><span class="lab__verdict${applied() && s.transferDone ? " is-good" : ""}">${applied() ? X.feeEarly : X.feeLate}</span>`;
+ 
+       hStepOf.textContent = fill(X.stepOf, { n: cur + 1, total: hKeys.length });
+       hNext.textContent = cur === max ? X.done : X.next;
+@@ -1524,13 +1537,38 @@
+       hToggle.textContent = applied() ? X.remove : X.apply;
+       hToggle.setAttribute("aria-pressed", applied() ? "true" : "false");
+       hApplied.textContent = applied() ? X.applied : X.baseline;
++      updateGate();
+     }
+ 
+-    const markWalked = () => {
+-      if (!s.transferTested) { s.transferTested = true; save(); }
+-    };
++    /* the player must inspect evidence in this context before the earlier fix can be tried */
++    function gateOpen() {
++      return (s.transferEvidence || []).some((id) => id !== "none");
++    }
++    function updateGate() {
++      const open = gateOpen() || applied();
++      hToggle.disabled = !open;
++      hToggle.title = open ? "" : X.gateHint;
++      let hint = wrap.querySelector("#tr-gate");
++      if (!hint) {
++        hint = document.createElement("p");
++        hint.id = "tr-gate";
++        hint.className = "labnote";
++        hToggle.parentNode.appendChild(hint);
++      }
++      hint.textContent = open ? "" : X.gateHint;
++      hint.hidden = open;
++    }
++    function renderProbes() {
++      const box = wrap.querySelector("#tr-probes");
++      if (!box) return;
++      const ids = s.transferEvidence || [];
++      const vals = { step: hName.pay, room: money(HT.room), fee: money(HT.fee), total: money(HT.total) };
++      box.innerHTML = ids.length ? `<div class="t-mono-label">${X.probeTitle}</div>` + ids.map((id) =>
++        `<p class="tr-probe" data-probe="${id}">${fill((X.probes || {})[id] || "", vals)}</p>`).join("") : "";
++    }
+ 
+     hToggle.addEventListener("click", () => {
++      if (!gateOpen() && !applied()) return;
+       s.transferApplied = !s.transferApplied;
+       s.transferLabStep = 0;
+       save();
+@@ -1540,7 +1578,6 @@
+       const b = e.target.closest("[data-lab-step]");
+       if (!b) return;
+       s.transferLabStep = Number(b.dataset.labStep) || 0;
+-      if (s.transferLabStep >= hKeys.length - 1) markWalked();
+       save();
+       renderBooking();
+     });
+@@ -1548,7 +1585,6 @@
+       const max = hKeys.length - 1;
+       if (s.transferLabStep >= max) return;
+       s.transferLabStep += 1;
+-      if (s.transferLabStep >= max) markWalked();
+       save();
+       renderBooking();
+     });
+@@ -1558,6 +1594,7 @@
+       renderBooking();
+     });
+     renderBooking();
++    renderProbes();
+ 
+     wrap.addEventListener("click", (e) => {
+       const a = e.target.closest("[data-approach]");
+@@ -1574,6 +1611,8 @@
+         ev.setAttribute("aria-pressed", on ? "false" : "true");
+         s.transferEvidence = Array.from(wrap.querySelectorAll('[data-tev][aria-pressed="true"]')).map((x) => x.dataset.tev);
+         save();
++        renderProbes();
++        updateGate();
+       }
+     });
+     wrap.querySelector("#transfer-note").addEventListener("input", (e) => {
+@@ -2786,9 +2825,14 @@
+ 
+   /* ---------- spatial board ---------- */
+   function defaultNodePos(i) {
+-    const col = i % 3;
+-    const row = Math.floor(i / 3);
+-    return { x: 6 + col * 27, y: 8 + row * 30 };
++    /* node width is 210px (max 58% of canvas): keep columns wide enough that default nodes never overlap */
++    const narrow = (typeof window !== "undefined" && window.innerWidth < 760);
++    const cols = narrow ? 2 : 3;
++    const col = i % cols;
++    const row = Math.floor(i / cols);
++    return narrow
++      ? { x: 4 + col * 48, y: 3 + row * 23 }
++      : { x: 4 + col * 32, y: 8 + row * 30 };
+   }
+   function boardNodePos(id, i) {
+     const s = state();

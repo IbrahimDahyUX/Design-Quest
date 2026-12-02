@@ -1,0 +1,16 @@
+== mobile en
+PASS M1 place 8 by tap 
+PASS M2 default nodes do not overlap overlaps=0
+PASS M3 nodes inside canvas outside=0
+PASS M4 no horizontal page overflow [390, 390]
+PASS M5 touch drag moves node {'x': 4, 'y': 3}->{'x': 4.59, 'y': 9.54}
+PASS M6 connect by tap 
+[]
+== mobile ar
+PASS M1 place 8 by tap 
+PASS M2 default nodes do not overlap overlaps=0
+PASS M3 nodes inside canvas outside=0
+PASS M4 no horizontal page overflow [390, 390]
+FAIL M5 touch drag moves node {'x': 4, 'y': 3}->{'x': 4, 'y': 3}
+PASS M6 connect by tap 
+[]

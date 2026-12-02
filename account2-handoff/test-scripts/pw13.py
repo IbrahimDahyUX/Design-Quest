@@ -1,0 +1,32 @@
+from pw12 import *
+def chk(n,ok,extra=''): print(('PASS ' if ok else 'FAIL ')+n,extra)
+for lang in ['en','ar']:
+  with sync_playwright() as p:
+    b,pg=start(p,lang=lang); to_transfer(pg); print('==',lang)
+    tog=pg.locator('#tr-toggle')
+    chk('T1 fix toggle locked before any evidence',tog.is_disabled())
+    chk('T2 gate hint shown',pg.locator('#tr-gate:visible').count()==1)
+    pg.click('[data-tev=none]'); pg.wait_for_timeout(150)
+    chk('T3 "none" does not unlock',tog.is_disabled())
+    pg.click('[data-tev=none]')
+    pg.click('[data-tev=abandon]'); pg.click('[data-tev=complaints]'); pg.wait_for_timeout(150)
+    txt=pg.locator('#tr-probes').inner_text().replace('\n',' | ')
+    chk('T4 probes show only fixture/script facts',pg.locator('[data-probe]').count()==2,txt[:200])
+    chk('T5 toggle unlocked after inspecting',tog.is_enabled())
+    pg.click('[data-tev=breakdown]'); pg.wait_for_timeout(100)
+    chk('T6 breakdown numbers from fixture','$240.00' in pg.locator('[data-probe=breakdown]').inner_text() and '$276.00' in pg.locator('[data-probe=breakdown]').inner_text(), pg.locator('[data-probe=breakdown]').inner_text())
+    # toggle + verdict neutral before submit
+    tog.click(); pg.wait_for_timeout(150)
+    chk('T7 no green verdict before submit',pg.locator('.lab__verdict.is-good').count()==0)
+    tog.click(); pg.wait_for_timeout(100)
+    # submit before walking all steps
+    pg.fill('#transfer-note','I checked the evidence first.'); pg.click('[data-approach=investigate]')
+    prim(pg); pg.wait_for_timeout(250)
+    chk('T8 submit blocked until booking walked fully',st(pg).get('transferDone')!=True, pg.locator('#tr-msg').inner_text()[:80])
+    n=pg.locator('[data-lab-step]').count()
+    for i in range(n): pg.locator('[data-lab-step]').nth(i).click(); pg.wait_for_timeout(100)
+    prim(pg); pg.wait_for_timeout(300)
+    chk('T9 submit accepted after inspect + walk',st(pg).get('transferDone')==True)
+    pg.reload(); pg.wait_for_timeout(500)
+    chk('T10 probes persist after reload',pg.locator('[data-probe]').count()==3)
+    pg.screenshot(path=f'shots/tr-{lang}.png',full_page=True); print(pg.errs); b.close()

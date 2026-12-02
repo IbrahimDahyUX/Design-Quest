@@ -1,0 +1,24 @@
+== en
+PASS T1 fix toggle locked before any evidence 
+PASS T2 gate hint shown 
+PASS T3 "none" does not unlock 
+PASS T4 probes show only fixture/script facts WHAT THE SIMULATION SHOWS |  | The scenario states that booking completion drops at the payment step. No rate, sample size, or dataset is supplied. |  | No customer feedback is supplied in this simula
+PASS T5 toggle unlocked after inspecting 
+PASS T6 breakdown numbers from fixture At payment: room $240.00 + resort fee $36.00 = $276.00 due.
+PASS T7 no green verdict before submit 
+PASS T8 submit blocked until booking walked fully Walk the booking to payment before submitting.
+PASS T9 submit accepted after inspect + walk 
+PASS T10 probes persist after reload 
+[]
+== ar
+PASS T1 fix toggle locked before any evidence 
+PASS T2 gate hint shown 
+PASS T3 "none" does not unlock 
+PASS T4 probes show only fixture/script facts ما تعرضه المحاكاة |  | ينص السيناريو على أن إكمال الحجز ينخفض عند خطوة الدفع. لا يوجد معدل ولا حجم عينة ولا بيانات. |  | لا توجد ملاحظات عملاء في هذه المحاكاة.
+PASS T5 toggle unlocked after inspecting 
+PASS T6 breakdown numbers from fixture عند الدفع: الغرفة $240.00 + رسوم المنتجع $36.00 = $276.00 مستحق.
+PASS T7 no green verdict before submit 
+PASS T8 submit blocked until booking walked fully امشِ الحجز حتى الدفع قبل الإرسال.
+PASS T9 submit accepted after inspect + walk 
+PASS T10 probes persist after reload 
+[]

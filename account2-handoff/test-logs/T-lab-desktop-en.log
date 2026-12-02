@@ -1,0 +1,12 @@
+PASS L1 submit blocked with no selection 
+earlier-total (4, '', '4 of 4 steps show the full total. | The full total is visible at every step.') tested= False
+typography (4, '', '1 of 4 steps show the full total. | The full total appears only at the summary — the commitment step.') tested= False
+trust (4, '', '1 of 4 steps show the full total. | The full total appears only at the summary — the commitment step.') tested= False
+simplify (3, '', '1 of 3 steps show the full total. | The full total appears only at the summary — the commitment step.') tested= False
+PASS L2 jump to last step does not count as tested ['store', 'summary']
+PASS L3 submit blocked until all steps viewed 
+PASS L4 tested after viewing every step 
+PASS L5 submit accepted after test #/case-001/evaluation
+PASS L6 changing option clears submission (A10) 
+PASS L7 evaluation blocked after change #/case-001/evaluation
+[]

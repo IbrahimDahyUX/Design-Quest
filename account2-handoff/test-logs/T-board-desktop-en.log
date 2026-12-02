@@ -1,0 +1,11 @@
+PASS B1 place 8 via button 
+PASS B2 drag moves node + persists {'x': 4, 'y': 8}->{'x': 18.7, 'y': 33.3}
+PASS B3 keyboard arrows move node {'x': 4, 'y': 38}->{'x': 5.5, 'y': 39.5}
+PASS B4 connect two nodes [{'a': 'ev-summary', 'b': 'ev-analytics', 'note': ''}]
+PASS B5 connection note saved 
+PASS B6 no self/duplicate links 1
+group btn count 1 ['Group', 'CREATE GROUP']
+PASS B7 create group [{'name': 'Late cost', 'items': ['ev-analytics', 'ev-feedback']}]
+PASS B8 persists after reload 
+PASS B9 remove node cleans connection conns=0 groups=[]
+[]

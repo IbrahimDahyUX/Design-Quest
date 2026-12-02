@@ -1,0 +1,24 @@
+en evaluation         -> #/case-001/evaluation            textlen=4552
+en feedback           -> #/case-001/feedback              textlen=1287
+en transfer           -> #/case-001/transfer              textlen=1967
+en reflection         -> #/case-001/reflection            textlen=657
+en summary            -> #/case-001/summary               textlen=598
+en complete           -> #/case-001/complete              textlen=654
+en board              -> #/case-001/board                 textlen=2274
+en intervention       -> #/case-001/intervention          textlen=1884
+en hypothesis         -> #/case-001/hypothesis            textlen=1408
+en location/cart      -> #/case-001/location/cart         textlen=2269
+en location/feedback  -> #/case-001/location/feedback     textlen=2106
+en console/page errors: []
+ar evaluation         -> #/case-001/evaluation            textlen=3569
+ar feedback           -> #/case-001/feedback              textlen=1114
+ar transfer           -> #/case-001/transfer              textlen=1648
+ar reflection         -> #/case-001/reflection            textlen=580
+ar summary            -> #/case-001/summary               textlen=540
+ar complete           -> #/case-001/complete              textlen=595
+ar board              -> #/case-001/board                 textlen=1959
+ar intervention       -> #/case-001/intervention          textlen=1586
+ar hypothesis         -> #/case-001/hypothesis            textlen=1161
+ar location/cart      -> #/case-001/location/cart         textlen=1988
+ar location/feedback  -> #/case-001/location/feedback     textlen=1867
+ar console/page errors: []

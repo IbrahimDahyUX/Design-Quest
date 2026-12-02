@@ -1,0 +1,15 @@
+cart artifacts 1
+  art 0 ['COLLECT EVIDENCE', 'LEAVE IT'] crd 2 collected 1
+checkout artifacts 2
+  art 0 ['COLLECT EVIDENCE', 'LEAVE IT'] crd 2 collected 2
+  art 1 ['COLLECT EVIDENCE', 'LEAVE IT'] crd 2 collected 3
+summary artifacts 1
+  art 0 ['COLLECT EVIDENCE', 'LEAVE IT'] crd 2 collected 4
+analytics artifacts 1
+  art 0 ['COLLECT EVIDENCE', 'LEAVE IT'] crd 1 collected 5
+feedback artifacts 3
+  art 0 ['COLLECT EVIDENCE', 'LEAVE IT'] crd 0 collected 6
+  art 1 ['COLLECT EVIDENCE', 'LEAVE IT'] crd 0 collected 7
+  art 2 ['COLLECT EVIDENCE', 'LEAVE IT'] crd 0 collected 8
+FINAL 0 ['ev-cart', 'rh-ui', 'ev-checkout', 'ev-summary', 'ev-analytics', 'ev-feedback', 'rh-typography', 'rh-visual'] {'summary': True, 'analytics': True, 'feedback': True}
+[]

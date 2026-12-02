@@ -1,0 +1,8 @@
+Changed vs base-v14 (cumulative):
+index.html
+css/case001-phase3.css
+js/i18n.js
+js/screens-case.js
+
+Changed by this session after P0-1 (closure delta): same four files.
+css/case001-recovery.css is UNCHANGED in every tree I received (identical in base-v14, P0-1 zip overlay and final).
