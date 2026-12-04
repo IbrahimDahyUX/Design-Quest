@@ -1,11 +1,11 @@
 # FILE-MANIFEST
 
-135 files listed historically (this manifest excluded) + 1 added (`PROJECT-HANDOFF.md`) = 136 rows. 128 are present in this repository and re-verified; 8 are NOT PRESENT (marked in the Role column; original hashes kept as historical record). Paths under `evidence/` reflect the repository layout after the organization commit. SHA-256 per file.
+136 rows after repository organization (135 historical + `PROJECT-HANDOFF.md`) + 8 post-fix test-evidence files added 2026-12-04 = 144 rows. 136 are present in this repository and re-verified; 8 are NOT PRESENT (marked in the Role column; original hashes kept as historical record). Paths under `evidence/` reflect the repository layout after the organization commit. SHA-256 per file.
 
 | Path | Bytes | Role | SHA-256 |
 |---|---|---|---|
 | `README.md` | 1,818 | Project root (updated in repo organization) | `b53fe52cda4abff1dd52aa22d6eb088addf5706b3872c3a09d2ab57137578791` |
-| `PROJECT-HANDOFF.md` | 6,493 | Project root (added in repo organization) | `e8d8382d88f9aa62c6bace20a8c90257c1e7d2ede6a859796416297a9c0b65e4` |
+| `PROJECT-HANDOFF.md` | 5,651 | Project root (added in repo organization) (updated 2026-12-04) | `974f3d987cda168484660e74973913e714f9e3c48765c5cb0411e8b8b0f7916e` |
 | `app/css/case001-phase3.css` | 20,285 | Application (modified in merge) | `3e92ac2211bc1d0d5e30ed95d264b022803a432c65de1525cec96c4405ebff06` |
 | `app/css/case001-recovery.css` | 31,693 | Application (unchanged from Account 1) | `722d2657a4d17cc4ecfafe6b4455635bef82dd9ad9c39e87a151fcc3021d27f5` |
 | `app/css/case001.css` | 14,802 | Application (unchanged from Account 1) | `b87a1aa4a388781d01780c86265d885506cb3b9c560e8cb94c789bf8decf4b02` |
@@ -13,7 +13,7 @@
 | `app/index.html` | 1,954 | Application (modified in merge) | `4227d7c635eae63d828af776266a72d426ea8f2f7d6da601a7bef9033ef6863b` |
 | `app/js/i18n.js` | 133,878 | Application (modified in merge) | `4d52f2cc6b216db370ae632b354aab346f4d5ee87f84d666d74082ebb0a3f908` |
 | `app/js/main.js` | 21,117 | Application (unchanged from Account 1) | `64cd78790a4c8a532f9be6c2239c40f71ab84f5f3711d9d48b6d23f71a9403a9` |
-| `app/js/screens-case.js` | 156,438 | Application (modified in merge) | `553c5309646d349ff25f05e97e4d7e324e3bbe3ad8caf2bebd2b0eac111e4d10` |
+| `app/js/screens-case.js` | 156,450 | Application (modified in merge) (updated 2026-12-04) | `4fb2591c0776bd22f5557f743dba0cbccd6f702a36cb412f62a5c390bd3d2b6d` |
 | `app/js/screens-intro.js` | 9,095 | Application (unchanged from Account 1) | `c93fe3296cf5d753fc2925cc5312dda5bc35d76a85f4751f9b0092d0de998581` |
 | `app/js/screens-product.js` | 17,111 | Application (unchanged from Account 1) | `aeb1ce21d823bfc298e9ddbfc231fd93dc8865cc73f38e526a14ad43641f7e54` |
 | `app/js/ui.js` | 9,101 | Application (unchanged from Account 1) | `841b205b2eb9e59ee977e279a90e8bcbd5b8f41d97a78721962cc01cd9d9c9d5` |
@@ -22,9 +22,9 @@
 | `docs/FINAL CASE SCRIPT f.pdf` | 3,123,368 | Documentation / report — **NOT PRESENT in this repository (listed historically; hash is of the original file)** | `51d7a97a5791f7763213ba888edb172db00b910c997cb5e5f97798fd907db094` |
 | `docs/FINAL CASE SCRIPT.docx` | 181,773 | Documentation / report | `dce31a72313839c785c7e7ef66f74c3004ca58c8ddfa6ffcf9d3bfd6ddb7ee15` |
 | `docs/Final Product & Experience IA.docx` | 38,423 | Documentation / report | `1e01360add1bdcbe368cd1d47b6b3fa940dc82f38fa01298ef674679c2473dc8` |
-| `docs/KNOWN-ISSUES.md` | 2,713 | Documentation / report | `9dd64b5db70cef4524b62fed04228d5fee670a51acc73b8cc8b70356fcdc6208` |
+| `docs/KNOWN-ISSUES.md` | 2,793 | Documentation / report (updated 2026-12-04) | `2e9db9a64b56b92a3838dae6c38dad1879618777e71bdb11bed31ce88630222d` |
 | `docs/MERGE-REPORT.md` | 6,359 | Documentation / report | `d7897da87b7307cf001e0bca775bc9a332301ecea3d081431f7d31e91aca6ebe` |
-| `docs/TEST-REPORT.md` | 37,823 | Documentation / report | `e1cb51ec4e94ff96e593390db77c775c3a8d97b3c21cf88492c1bf4c2ccab91c` |
+| `docs/TEST-REPORT.md` | 38,194 | Documentation / report (updated 2026-12-04) | `5e8f42db92bc9d2747c1f67f55ef5caeaba46be25728b244c40b1d137996086a` |
 | `docs/UX FUNDAMENTALS COVERAGE MAP v1.docx` | 37,951 | Documentation / report | `287268a7d8c38f2678ca2904496c2c969b962b4ae3982730a3a3b880e4ec75d7` |
 | `evidence/account1-baseline/BASELINE-REPORT.md` | 2,146 | Evidence | `37ae0ec82ac404fbec9bcf53a44e37053cc9c40cad4dd890b4f2af989a365e23` |
 | `evidence/account1-baseline/MANIFEST.md` | 11,052 | Evidence | `1e693130914820ef3b11839b50ad9ab9a74b1a2428daf24db4aca0db998942bf` |
@@ -140,3 +140,11 @@
 | `reference/backups/glm-design-quest-build-2026-11-18.zip` | 35,715 | Reference (Account 1, preserved) — **NOT PRESENT in this repository (listed historically; hash is of the original file)** | `0dcfea1f00d4046ce3ea089894a36ceaa973b99d55161b091aa3298d05553983` |
 | `reference/opencode.json` | 135 | Reference (Account 1, preserved) — **NOT PRESENT in this repository (listed historically; hash is of the original file)** | `970fcafce78e8ab31be2709d5f31dd28bd33e4ffb803932782d4f657a288630f` |
 | `serve.ps1` | 1,778 | Project root | `4e911bbeb882a0526428d47c091dfaa2e4db9efa7e4727890b976a1d49d6ac6f` |
+| `evidence/test-results/post-fix-2026-12-04/regress_extra_checks.log` | 333 | Post-fix test evidence (added 2026-12-04) | `d25b7e032f4730604ef0d47b8ee24745db46432c448b8559ed5c315ac8738ca8` |
+| `evidence/test-results/post-fix-2026-12-04/results_suite1.json` | 5,694 | Post-fix test evidence (added 2026-12-04) | `e1bdcc153f822ee96e158f01e5598d2a1e10983094477eb40965bba22fda878d` |
+| `evidence/test-results/post-fix-2026-12-04/results_suite2.json` | 10,957 | Post-fix test evidence (added 2026-12-04) | `97dbab92f586fc4a06538615f6b193390e33997ee4988434bc83ef3bc06633c2` |
+| `evidence/test-results/post-fix-2026-12-04/results_suite3_lab.json` | 11,768 | Post-fix test evidence (added 2026-12-04) | `344b54edf20eee09a6e195068490ba5246fce63794bc4531c02d1d2ea42a6f99` |
+| `evidence/test-results/post-fix-2026-12-04/results_suite3_p01.json` | 2,734 | Post-fix test evidence (added 2026-12-04) | `520335d7aa2c9d7c6a788c0221d7500b66ff087a9bf3fe817ac5fd22f1f12799` |
+| `evidence/test-results/post-fix-2026-12-04/results_suite3_resources.json` | 7,392 | Post-fix test evidence (added 2026-12-04) | `706d06c2d29484239045f4fbf6455f6c7fc012d3917c1218a0fa12e29c4e1dd2` |
+| `evidence/test-results/post-fix-2026-12-04/results_suite3_transfer.json` | 9,100 | Post-fix test evidence (added 2026-12-04) | `74d02b4d4a4f0967b41b25b1cc647ac6d3b7a42585fbdbfd232d0679d6860e41` |
+| `evidence/test-results/post-fix-2026-12-04/run-progress.log` | 384 | Post-fix test evidence (added 2026-12-04) | `058c155470d343ea2fd0b45c00fe586b88475c870cea3cb4bba9041a46e64c4a` |

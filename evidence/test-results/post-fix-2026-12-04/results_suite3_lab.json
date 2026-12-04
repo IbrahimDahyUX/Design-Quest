@@ -1,0 +1,366 @@
+[
+ {
+  "id": "L1",
+  "name": "Submit with no selection is blocked",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "L8",
+  "name": "Simulation output differs per selected intervention (4 variants \u2192 4 distinct views)",
+  "result": "PASS",
+  "detail": "distinct=4",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "L2",
+  "name": "Jumping straight to the last step does not count as tested",
+  "result": "PASS",
+  "detail": "['store', 'summary']",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "L3",
+  "name": "Submit is blocked until every step of the variant is inspected",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "L4",
+  "name": "Tested only after every step viewed",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "L5",
+  "name": "Submit accepted after full inspection \u2192 Evaluation",
+  "result": "PASS",
+  "detail": "#/case-001/evaluation",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "L6",
+  "name": "Changing the intervention invalidates tested, visited steps and submission",
+  "result": "PASS",
+  "detail": "(only the newly rendered first step may be marked visited) submitted=False tested=False visited=['store']",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "L7",
+  "name": "Stale result cannot reach Evaluation after the change (gate shown, no Evidence Review/dimensions)",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "L7-Feedback",
+  "name": "Feedback does not present a stale evaluation after the change",
+  "result": "PASS",
+  "detail": "\u2192 back to evaluation  case #001 surprise cost real evidence case difficulty 2 \u00b7 ",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "L7-Summary",
+  "name": "Summary does not present a stale evaluation after the change",
+  "result": "PASS",
+  "detail": "\u2192 back to transfer  case #001 surprise cost real evidence case difficulty 2 \u00b7 ca",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "L7-Complete",
+  "name": "Complete does not present a stale evaluation after the change",
+  "result": "PASS",
+  "detail": "\u2192 back to summary  case #001 surprise cost real evidence case difficulty 2 \u00b7 cal",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "L9",
+  "name": "'Other' option behaviour unchanged: selectable, shows the existing note, adds no new simulation mechanic (same step count as baseline)",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "L10",
+  "name": "No console errors in Lab flow",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "L1",
+  "name": "Submit with no selection is blocked",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "L8",
+  "name": "Simulation output differs per selected intervention (4 variants \u2192 4 distinct views)",
+  "result": "PASS",
+  "detail": "distinct=4",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "L2",
+  "name": "Jumping straight to the last step does not count as tested",
+  "result": "PASS",
+  "detail": "['store', 'summary']",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "L3",
+  "name": "Submit is blocked until every step of the variant is inspected",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "L4",
+  "name": "Tested only after every step viewed",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "L5",
+  "name": "Submit accepted after full inspection \u2192 Evaluation",
+  "result": "PASS",
+  "detail": "#/case-001/evaluation",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "L6",
+  "name": "Changing the intervention invalidates tested, visited steps and submission",
+  "result": "PASS",
+  "detail": "(only the newly rendered first step may be marked visited) submitted=False tested=False visited=['store']",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "L7",
+  "name": "Stale result cannot reach Evaluation after the change (gate shown, no Evidence Review/dimensions)",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "L7-Feedback",
+  "name": "Feedback does not present a stale evaluation after the change",
+  "result": "PASS",
+  "detail": "\u2192 \u0639\u0648\u062f\u0629 \u0625\u0644\u0649 \u0627\u0644\u062a\u0642\u064a\u064a\u0645  \u0627\u0644\u0642\u0636\u064a\u0629 #001 \u0627\u0644\u062a\u0643\u0644\u0641\u0629 \u0627\u0644\u0645\u0641\u0627\u062c\u0626\u0629 \u0642\u0636\u064a\u0629 \u0623\u062f\u0644\u0629 \u062d\u0642\u064a\u0642\u064a\u0629 \u0627\u0644\u0635\u0639\u0648\u0628\u0629 2 \u00b7 \u062a\u0623",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "L7-Summary",
+  "name": "Summary does not present a stale evaluation after the change",
+  "result": "PASS",
+  "detail": "\u2192 \u0639\u0648\u062f\u0629 \u0625\u0644\u0649 \u0627\u0644\u0646\u0642\u0644  \u0627\u0644\u0642\u0636\u064a\u0629 #001 \u0627\u0644\u062a\u0643\u0644\u0641\u0629 \u0627\u0644\u0645\u0641\u0627\u062c\u0626\u0629 \u0642\u0636\u064a\u0629 \u0623\u062f\u0644\u0629 \u062d\u0642\u064a\u0642\u064a\u0629 \u0627\u0644\u0635\u0639\u0648\u0628\u0629 2 \u00b7 \u062a\u0623\u0633\u064a",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "L7-Complete",
+  "name": "Complete does not present a stale evaluation after the change",
+  "result": "PASS",
+  "detail": "\u2192 \u0639\u0648\u062f\u0629 \u0625\u0644\u0649 \u0627\u0644\u0645\u0644\u062e\u0635  \u0627\u0644\u0642\u0636\u064a\u0629 #001 \u0627\u0644\u062a\u0643\u0644\u0641\u0629 \u0627\u0644\u0645\u0641\u0627\u062c\u0626\u0629 \u0642\u0636\u064a\u0629 \u0623\u062f\u0644\u0629 \u062d\u0642\u064a\u0642\u064a\u0629 \u0627\u0644\u0635\u0639\u0648\u0628\u0629 2 \u00b7 \u062a\u0623\u0633",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "L9",
+  "name": "'Other' option behaviour unchanged: selectable, shows the existing note, adds no new simulation mechanic (same step count as baseline)",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "L10",
+  "name": "No console errors in Lab flow",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "L1",
+  "name": "Submit with no selection is blocked",
+  "result": "PASS",
+  "detail": "",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "L8",
+  "name": "Simulation output differs per selected intervention (4 variants \u2192 4 distinct views)",
+  "result": "PASS",
+  "detail": "distinct=4",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "L2",
+  "name": "Jumping straight to the last step does not count as tested",
+  "result": "PASS",
+  "detail": "['store', 'summary']",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "L3",
+  "name": "Submit is blocked until every step of the variant is inspected",
+  "result": "PASS",
+  "detail": "",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "L4",
+  "name": "Tested only after every step viewed",
+  "result": "PASS",
+  "detail": "",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "L5",
+  "name": "Submit accepted after full inspection \u2192 Evaluation",
+  "result": "PASS",
+  "detail": "#/case-001/evaluation",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "L6",
+  "name": "Changing the intervention invalidates tested, visited steps and submission",
+  "result": "PASS",
+  "detail": "(only the newly rendered first step may be marked visited) submitted=False tested=False visited=['store']",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "L7",
+  "name": "Stale result cannot reach Evaluation after the change (gate shown, no Evidence Review/dimensions)",
+  "result": "PASS",
+  "detail": "",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "L7-Feedback",
+  "name": "Feedback does not present a stale evaluation after the change",
+  "result": "PASS",
+  "detail": "\u2192 back to evaluation  case #001 surprise cost real evidence case difficulty 2 \u00b7 ",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "L7-Summary",
+  "name": "Summary does not present a stale evaluation after the change",
+  "result": "PASS",
+  "detail": "\u2192 back to transfer  case #001 surprise cost real evidence case difficulty 2 \u00b7 ca",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "L7-Complete",
+  "name": "Complete does not present a stale evaluation after the change",
+  "result": "PASS",
+  "detail": "\u2192 back to summary  case #001 surprise cost real evidence case difficulty 2 \u00b7 cal",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "L9",
+  "name": "'Other' option behaviour unchanged: selectable, shows the existing note, adds no new simulation mechanic (same step count as baseline)",
+  "result": "PASS",
+  "detail": "",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "L10",
+  "name": "No console errors in Lab flow",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "L1",
+  "name": "Submit with no selection is blocked",
+  "result": "PASS",
+  "detail": "",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "L8",
+  "name": "Simulation output differs per selected intervention (4 variants \u2192 4 distinct views)",
+  "result": "PASS",
+  "detail": "distinct=4",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "L2",
+  "name": "Jumping straight to the last step does not count as tested",
+  "result": "PASS",
+  "detail": "['store', 'summary']",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "L3",
+  "name": "Submit is blocked until every step of the variant is inspected",
+  "result": "PASS",
+  "detail": "",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "L4",
+  "name": "Tested only after every step viewed",
+  "result": "PASS",
+  "detail": "",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "L5",
+  "name": "Submit accepted after full inspection \u2192 Evaluation",
+  "result": "PASS",
+  "detail": "#/case-001/evaluation",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "L6",
+  "name": "Changing the intervention invalidates tested, visited steps and submission",
+  "result": "PASS",
+  "detail": "(only the newly rendered first step may be marked visited) submitted=False tested=False visited=['store']",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "L7",
+  "name": "Stale result cannot reach Evaluation after the change (gate shown, no Evidence Review/dimensions)",
+  "result": "PASS",
+  "detail": "",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "L7-Feedback",
+  "name": "Feedback does not present a stale evaluation after the change",
+  "result": "PASS",
+  "detail": "\u2192 \u0639\u0648\u062f\u0629 \u0625\u0644\u0649 \u0627\u0644\u062a\u0642\u064a\u064a\u0645  \u0627\u0644\u0642\u0636\u064a\u0629 #001 \u0627\u0644\u062a\u0643\u0644\u0641\u0629 \u0627\u0644\u0645\u0641\u0627\u062c\u0626\u0629 \u0642\u0636\u064a\u0629 \u0623\u062f\u0644\u0629 \u062d\u0642\u064a\u0642\u064a\u0629 \u0627\u0644\u0635\u0639\u0648\u0628\u0629 2 \u00b7 \u062a\u0623",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "L7-Summary",
+  "name": "Summary does not present a stale evaluation after the change",
+  "result": "PASS",
+  "detail": "\u2192 \u0639\u0648\u062f\u0629 \u0625\u0644\u0649 \u0627\u0644\u0646\u0642\u0644  \u0627\u0644\u0642\u0636\u064a\u0629 #001 \u0627\u0644\u062a\u0643\u0644\u0641\u0629 \u0627\u0644\u0645\u0641\u0627\u062c\u0626\u0629 \u0642\u0636\u064a\u0629 \u0623\u062f\u0644\u0629 \u062d\u0642\u064a\u0642\u064a\u0629 \u0627\u0644\u0635\u0639\u0648\u0628\u0629 2 \u00b7 \u062a\u0623\u0633\u064a",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "L7-Complete",
+  "name": "Complete does not present a stale evaluation after the change",
+  "result": "PASS",
+  "detail": "\u2192 \u0639\u0648\u062f\u0629 \u0625\u0644\u0649 \u0627\u0644\u0645\u0644\u062e\u0635  \u0627\u0644\u0642\u0636\u064a\u0629 #001 \u0627\u0644\u062a\u0643\u0644\u0641\u0629 \u0627\u0644\u0645\u0641\u0627\u062c\u0626\u0629 \u0642\u0636\u064a\u0629 \u0623\u062f\u0644\u0629 \u062d\u0642\u064a\u0642\u064a\u0629 \u0627\u0644\u0635\u0639\u0648\u0628\u0629 2 \u00b7 \u062a\u0623\u0633",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "L9",
+  "name": "'Other' option behaviour unchanged: selectable, shows the existing note, adds no new simulation mechanic (same step count as baseline)",
+  "result": "PASS",
+  "detail": "",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "L10",
+  "name": "No console errors in Lab flow",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "mobile-AR"
+ }
+]

@@ -1,0 +1,422 @@
+[
+ {
+  "id": "G1",
+  "name": "Board 'Continue to Hypothesis' with 8 placed and 0 connections is blocked (stays on board, reason shown)",
+  "result": "PASS",
+  "detail": "To continue: connect at least two pieces of evidence and write a note explaining why they belong together.",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "G1b",
+  "name": "Status line shows the unmet requirement before any connection",
+  "result": "PASS",
+  "detail": "To continue: connect at least two pieces of evidence and write a note explaining why they belong together.",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "G2",
+  "name": "A connection with an EMPTY note does not satisfy the requirement",
+  "result": "PASS",
+  "detail": "[{'a': 'ev-summary', 'b': 'ev-analytics', 'note': ''}]",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "G3a",
+  "name": "Whitespace-only note does not satisfy",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "G3b",
+  "name": "2-character note does not satisfy (MIN_CONN_NOTE=3)",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "G4a",
+  "name": "Status line updates live (no reload) when a valid note is typed",
+  "result": "PASS",
+  "detail": "Requirement met: at least one connection with an explanatory note.",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "G8",
+  "name": "Requirement stays met after reload (persistence)",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "G4",
+  "name": "Explained connection satisfies: Continue reaches Hypothesis",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "G6",
+  "name": "Removing a node of the connection removes the link and un-satisfies the requirement",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "G5",
+  "name": "Direct URL to Hypothesis without an explained connection shows a gate (no hypothesis picker)",
+  "result": "PASS",
+  "detail": " evaluates alignment \u2014 not whether you guessed a hidden answer.  Back to the board first: connect two pieces of evidence and explain the connection before forming a hypothesis.  BACK TO EVIDENCE BOARD",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "G7a",
+  "name": "Requirement met again after re-adding",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "G7",
+  "name": "Clearing the note un-satisfies the requirement immediately",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "G10",
+  "name": "Connect and explain using keyboard only satisfies the requirement",
+  "result": "PASS",
+  "detail": "[{'a': 'ev-cart', 'b': 'ev-checkout', 'note': 'keyboard note'}]",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "G11",
+  "name": "No console errors in gate tests",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "G1-AR",
+  "name": "Blocked with 0 connections; reason shown in Arabic",
+  "result": "PASS",
+  "detail": "\u0644\u0644\u0645\u062a\u0627\u0628\u0639\u0629: \u0627\u0631\u0628\u0637 \u0628\u064a\u0646 \u062f\u0644\u064a\u0644\u064a\u0646 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644\u060c \u0648\u0627\u0643\u062a\u0628 \u0645\u0644\u0627\u062d\u0638\u0629 \u062a\u0634\u0631\u062d \u0633\u0628\u0628 \u0627\u0631\u062a\u0628\u0627\u0637\u0647\u0645\u0627.",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "G4-AR",
+  "name": "Arabic-language note satisfies requirement; status line in Arabic",
+  "result": "PASS",
+  "detail": "\u062a\u0645 \u0627\u0633\u062a\u064a\u0641\u0627\u0621 \u0627\u0644\u0634\u0631\u0637: \u0644\u062f\u064a\u0643 \u0631\u0627\u0628\u0637 \u0648\u0627\u062d\u062f \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644 \u0645\u0639 \u0645\u0644\u0627\u062d\u0638\u0629 \u062a\u0641\u0633\u064a\u0631\u064a\u0629.",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "G4b-AR",
+  "name": "Continue reaches Hypothesis",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "G5-AR",
+  "name": "Direct URL gate shown in Arabic",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "G11",
+  "name": "No console errors in gate tests",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "G1-AR",
+  "name": "Blocked with 0 connections; reason shown in Arabic",
+  "result": "PASS",
+  "detail": "\u0644\u0644\u0645\u062a\u0627\u0628\u0639\u0629: \u0627\u0631\u0628\u0637 \u0628\u064a\u0646 \u062f\u0644\u064a\u0644\u064a\u0646 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644\u060c \u0648\u0627\u0643\u062a\u0628 \u0645\u0644\u0627\u062d\u0638\u0629 \u062a\u0634\u0631\u062d \u0633\u0628\u0628 \u0627\u0631\u062a\u0628\u0627\u0637\u0647\u0645\u0627.",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "G4-AR",
+  "name": "Arabic-language note satisfies requirement; status line in Arabic",
+  "result": "PASS",
+  "detail": "\u062a\u0645 \u0627\u0633\u062a\u064a\u0641\u0627\u0621 \u0627\u0644\u0634\u0631\u0637: \u0644\u062f\u064a\u0643 \u0631\u0627\u0628\u0637 \u0648\u0627\u062d\u062f \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644 \u0645\u0639 \u0645\u0644\u0627\u062d\u0638\u0629 \u062a\u0641\u0633\u064a\u0631\u064a\u0629.",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "G4b-AR",
+  "name": "Continue reaches Hypothesis",
+  "result": "PASS",
+  "detail": "",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "G5-AR",
+  "name": "Direct URL gate shown in Arabic",
+  "result": "PASS",
+  "detail": "",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "G11",
+  "name": "No console errors in gate tests",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "B1",
+  "name": "Place 8 evidence items on the board via button",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "B2",
+  "name": "Mouse drag moves a node and persists the position",
+  "result": "PASS",
+  "detail": "{'x': 4, 'y': 8}->{'x': 18.7, 'y': 33.3}",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "B3",
+  "name": "Keyboard arrows move a focused node",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "B4",
+  "name": "Connect two nodes (mouse) creates one connection",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "B5",
+  "name": "Connection note is saved",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "B6",
+  "name": "Self-link and duplicate (either direction) links are prevented",
+  "result": "PASS",
+  "detail": "1",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "B7",
+  "name": "Create a named group of two nodes",
+  "result": "PASS",
+  "detail": "[{'name': 'Late cost', 'items': ['ev-analytics', 'ev-feedback']}]",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "B8",
+  "name": "Positions, connection, note, group and placement persist after reload",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "B9",
+  "name": "Removing a node removes its connection and dissolves a 2-item group",
+  "result": "PASS",
+  "detail": "conns=0 groups=[]",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "B10",
+  "name": "No console errors on desktop board",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "desktop-EN"
+ },
+ {
+  "id": "B1",
+  "name": "Place 8 evidence items on the board via button",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "B2",
+  "name": "Mouse drag moves a node and persists the position",
+  "result": "PASS",
+  "detail": "{'x': 4, 'y': 8}->{'x': 18.7, 'y': 33.3}",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "B3",
+  "name": "Keyboard arrows move a focused node",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "B4",
+  "name": "Connect two nodes (mouse) creates one connection",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "B5",
+  "name": "Connection note is saved",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "B6",
+  "name": "Self-link and duplicate (either direction) links are prevented",
+  "result": "PASS",
+  "detail": "1",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "B7",
+  "name": "Create a named group of two nodes",
+  "result": "PASS",
+  "detail": "[{'name': 'Late cost', 'items': ['ev-analytics', 'ev-feedback']}]",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "B8",
+  "name": "Positions, connection, note, group and placement persist after reload",
+  "result": "PASS",
+  "detail": "",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "B9",
+  "name": "Removing a node removes its connection and dissolves a 2-item group",
+  "result": "PASS",
+  "detail": "conns=0 groups=[]",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "B10",
+  "name": "No console errors on desktop board",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "desktop-AR"
+ },
+ {
+  "id": "M1",
+  "name": "Place 8 by tap",
+  "result": "PASS",
+  "detail": "",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "M2",
+  "name": "Default node positions do not overlap",
+  "result": "PASS",
+  "detail": "overlaps=0",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "M3",
+  "name": "Nodes stay inside the canvas horizontally",
+  "result": "PASS",
+  "detail": "outside=0",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "M4",
+  "name": "No horizontal page overflow",
+  "result": "PASS",
+  "detail": "",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "M5",
+  "name": "Touch drag moves a node",
+  "result": "PASS",
+  "detail": "{'x': 4, 'y': 3}->{'x': 4.59, 'y': 9.54}",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "M6",
+  "name": "Connect two nodes by tap",
+  "result": "PASS",
+  "detail": "",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "M7",
+  "name": "Gate status satisfied after note typed on mobile",
+  "result": "PASS",
+  "detail": "Requirement met: at least one connection with an explanatory note.",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "M8",
+  "name": "No console errors on mobile board",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "mobile-EN"
+ },
+ {
+  "id": "M1",
+  "name": "Place 8 by tap",
+  "result": "PASS",
+  "detail": "",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "M2",
+  "name": "Default node positions do not overlap",
+  "result": "PASS",
+  "detail": "overlaps=0",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "M3",
+  "name": "Nodes stay inside the canvas horizontally",
+  "result": "PASS",
+  "detail": "outside=0",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "M4",
+  "name": "No horizontal page overflow",
+  "result": "PASS",
+  "detail": "",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "M5",
+  "name": "Touch drag moves a node",
+  "result": "PASS",
+  "detail": "{'x': 4, 'y': 3}->{'x': 4.59, 'y': 9.54}",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "M6",
+  "name": "Connect two nodes by tap",
+  "result": "PASS",
+  "detail": "",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "M7",
+  "name": "Gate status satisfied after note typed on mobile",
+  "result": "PASS",
+  "detail": "\u062a\u0645 \u0627\u0633\u062a\u064a\u0641\u0627\u0621 \u0627\u0644\u0634\u0631\u0637: \u0644\u062f\u064a\u0643 \u0631\u0627\u0628\u0637 \u0648\u0627\u062d\u062f \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644 \u0645\u0639 \u0645\u0644\u0627\u062d\u0638\u0629 \u062a\u0641\u0633\u064a\u0631\u064a\u0629.",
+  "env": "mobile-AR"
+ },
+ {
+  "id": "M8",
+  "name": "No console errors on mobile board",
+  "result": "PASS",
+  "detail": "[]",
+  "env": "mobile-AR"
+ }
+]

@@ -817,7 +817,9 @@
       if (h) {
         wrap.querySelectorAll(".hypick").forEach((x) => x.setAttribute("aria-pressed", "false"));
         h.setAttribute("aria-pressed", "true");
+        const prevHypo = s.hypothesis;
         s.hypothesis = h.dataset.hypo;
+        if (prevHypo !== s.hypothesis) s.interventionSubmitted = false; /* a changed hypothesis must be re-tested and re-submitted */
         save();
         return;
       }
@@ -825,7 +827,9 @@
       if (sup) {
         const on = sup.getAttribute("aria-pressed") === "true";
         sup.setAttribute("aria-pressed", on ? "false" : "true");
+        const prevSupport = JSON.stringify(s.support || []);
         s.support = Array.from(wrap.querySelectorAll('.sitem[aria-pressed="true"]')).map((x) => x.dataset.support);
+        if (JSON.stringify(s.support) !== prevSupport) s.interventionSubmitted = false;
         save();
       }
     });
@@ -2446,9 +2450,9 @@
 
     const C = S.feedback;
     const tickets = [
-      { id: "art-feedback-price", no: "T-01", subject: C.priceSubject, status: C.statusOpen },
-      { id: "art-feedback-type", no: "T-02", subject: C.typeSubject, status: C.statusClosed },
-      { id: "art-feedback-visual", no: "T-03", subject: C.visualSubject, status: C.statusClosed }
+      { id: "art-feedback-price", no: "T-01", subject: C.priceSubject },
+      { id: "art-feedback-type", no: "T-02", subject: C.typeSubject },
+      { id: "art-feedback-visual", no: "T-03", subject: C.visualSubject }
     ];
     return `
       <div class="surface surface--support">
@@ -2457,8 +2461,7 @@
           <div class="support__head"><span class="t-mono-label">${C.queue}</span><span class="ltr">03</span></div>
           ${tickets.map((tk) => `<button type="button" class="hotspot ticket" data-artifact="${tk.id}">
             <span class="ticket__id ltr">${tk.no}</span>
-            <span class="ticket__body"><strong>${tk.subject}</strong><em>${C.ticket} ${tk.no} · ${tk.status}</em></span>
-            <span class="ticket__status ${tk.status === C.statusOpen ? "is-open" : ""}">${tk.status}</span>
+            <span class="ticket__body"><strong>${tk.subject}</strong><em>${C.ticket} ${tk.no}</em></span>
             ${cue(S, tk.id)}
           </button>`).join("")}
         </div>
@@ -2516,9 +2519,8 @@
       const no = artId === "art-feedback-price" ? "T-01" : artId === "art-feedback-type" ? "T-02" : "T-03";
       const subject = artId === "art-feedback-price" ? S.feedback.priceSubject
         : artId === "art-feedback-type" ? S.feedback.typeSubject : S.feedback.visualSubject;
-      const status = artId === "art-feedback-price" ? S.feedback.statusOpen : S.feedback.statusClosed;
       return `<div class="preview preview--ticket">
-        <div class="preview__tickethead"><span class="ltr">${no}</span><span class="badge badge--brass">${status}</span></div>
+        <div class="preview__tickethead"><span class="ltr">${no}</span></div>
         <strong class="preview__title">${subject}</strong>
         <div class="t-mono-label">${S.feedback.record}</div>
         <p>${it ? it.finding : S.noFinding}</p>
@@ -2553,10 +2555,10 @@
           <div class="t-mono-label">${S.observation}</div>
           <p class="t-body-m">${it.finding}</p>
         </div>
-        <div class="inspect__sec inspect__sec--limit">
+        ${s.interventionSubmitted ? `<div class="inspect__sec inspect__sec--limit">
           <div class="t-mono-label">${S.limit}</div>
           <p class="t-body-s">${it.limit}</p>
-        </div>
+        </div>` : ""}
         ${collected ? `<div class="inspect__sec"><div class="t-mono-label">${S.why}</div><p class="t-body-s">${it.why}</p></div>` : ""}
         <div class="inspect__prov">
           <span class="t-mono-label">${S.provenance}</span>

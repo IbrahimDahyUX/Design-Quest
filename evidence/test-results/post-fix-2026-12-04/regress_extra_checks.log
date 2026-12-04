@@ -1,0 +1,11 @@
+{
+ "after_eval_submitted": true,
+ "limit_in_drawer_after_submit": true,
+ "same_hypothesis_click_keeps_submitted": true,
+ "support_toggle_invalidates": true,
+ "evaluation_redirects_to": "#/case-001/evaluation",
+ "limit_hidden_again_after_invalidation": true,
+ "drawers_clean_ar_desktop": true,
+ "drawers_clean_en_mobile": true
+}
+DONE
