@@ -18,7 +18,8 @@ Case 001 route: `#/case-001`.
 ## Layout
 - `app/` runnable application · `docs/` approved documents + MERGE-REPORT, TEST-REPORT, KNOWN-ISSUES, CHANGELOG
 - `evidence/` test scripts/results/screenshots, inventory, diffs, Account 1 and Account 2 source reports
-- `reference/` Account 1 research, backups, MCP config · `FILE-MANIFEST.md` every file with SHA-256
+- `FILE-MANIFEST.md` every file with SHA-256. Note: the manifest also lists `reference/` (Research, backups, opencode.json) and `docs/FINAL CASE SCRIPT f.pdf`; those 8 files are NOT in this repository (see PROJECT-HANDOFF.md)
+- `PROJECT-HANDOFF.md` the single persistent session handoff (read first)
 
 ## Re-run the tests
 `pip install playwright && playwright install chromium`, then from a scratch folder: `cp evidence/test-scripts/*.py . && mkdir shots && DQ_APP=/absolute/path/to/app python3 suite1_journey.py` (also `suite2_board.py`, `suite3_*.py`; each suite takes 2–5 minutes). `diag_*.py` are the diagnostic scripts used for the RTL drag finding.
