@@ -1,5 +1,7 @@
 # TEST-REPORT — Design Quest Phase 1 (merged build)
 
+> **Update 2026-12-04:** this report describes the pre-fix build (226 pass / 8 fail). After the three P0-1 fixes, all six suites were re-run in Chromium 158 (puppeteer-core/@sparticuz bundle, Playwright 1.63 driver): **234 pass / 0 fail**; results in `evidence/test-results/post-fix-2026-12-04/`. The tables below are the original pre-fix record and are kept unchanged.
+
 ## Environment (actual)
 - Headless **Chromium 157** via **Playwright 1.63** (Python), app served by `python3 -m http.server` from `app/`.
 - Viewports: desktop 1280×900, mobile 390×844 (touch emulation). Languages: English (LTR) and Arabic (RTL).

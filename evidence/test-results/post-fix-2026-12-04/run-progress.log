@@ -1,0 +1,13 @@
+START suite3_p01 04:26:46
+END suite3_p01 exit=0 04:27:59
+START suite1_journey 04:27:59
+END suite1_journey exit=0 04:32:00
+START suite2_board 04:32:00
+END suite2_board exit=0 04:33:50
+START suite3_resources 04:33:50
+END suite3_resources exit=0 04:34:48
+START suite3_lab 04:34:48
+END suite3_lab exit=0 04:36:24
+START suite3_transfer 04:36:24
+END suite3_transfer exit=0 04:37:48
+ALLDONE

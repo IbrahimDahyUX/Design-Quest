@@ -1,6 +1,6 @@
 # KNOWN-ISSUES
 
-## A. Failing checks (genuine, unfixed — need your decision)
+## A. Failing checks — items 1–3 FIXED on branch `fix/case001-p01-defects` (2026-12-04; suite3_p01 14/14 pass; pending owner review/merge)
 1. **Drawer shows relevance judgments before Evaluation.** All 8 drawers show a LIMIT section (e.g. cart: "A weak clue is still evidence…"). Tests P2a/P2.
 2. **OPEN/CLOSED ticket badges** are still shown (3 tickets). Test P3.
 3. **No downstream invalidation on hypothesis/supporting-evidence change.** After changing the hypothesis, `interventionSubmitted` stays true. Test P5. (Evaluation recomputes from live hypothesis/support, so scores update; the stale *submission flag* is the gap.)

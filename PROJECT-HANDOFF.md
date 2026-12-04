@@ -1,57 +1,61 @@
 # PROJECT-HANDOFF — Design Quest
 
-_Single persistent handoff file. Update after every session. Last updated: 2026-12-02 (repository closeout; no product code touched). **Repository audit & organization: CLOSED, awaiting owner approval.**_
+_Single persistent handoff file. Update after every session. Last updated: 2026-12-04._
 
 ## 1. Current project status
-- Static vanilla-JS app (no build, no dependencies), Arabic-first, EN/AR with real RTL/LTR. **Only Case 001 is implemented.** Cases 002–009 exist only as scripts in `docs/FINAL CASE SCRIPT.docx`; no production work on them (per instructions).
-- Merged Phase 1 build (Account 1 baseline + Account 2 P0-1/closure + one merge-added Board gate). **Not user-approved.**
-- Entry: `app/index.html` → `js/main.js` (hash routes, state in `localStorage`). Run: `cd app && python3 -m http.server 4173` (or `serve.ps1`). Never via `file://`.
+- Static vanilla-JS app (no build), Arabic-first, EN/AR with real RTL/LTR. **Only Case 001 is implemented.** Cases 002–009 exist only as scripts in `docs/FINAL CASE SCRIPT.docx`; no production work on them.
+- Entry: `app/index.html` → `js/main.js` (hash routes, state in `localStorage`). Run: `cd app && python3 -m http.server 4173` (never `file://`).
+- **Case 001 is NOT visually or experientially complete and is not user-approved.** The P0-1 bug fixes below are only the immediate task.
 
 ## 2. Last completed milestone
-- Phase 1 merge, as reported in `docs/MERGE-REPORT.md` (status: **implemented, not approved**). P0-1 closure and the P0-2/P1 sequence are awaiting the owner's explicit approval.
+- Repository organization: merged to `main` via PR #1 (merge commit `6f71256`; `app/` unchanged).
+- P0-1 defect fixes: **implemented and runtime-tested on branch `fix/case001-p01-defects`; pending owner review/merge** (PR below).
 
 ## 3. GitHub state
-- Repo: `IbrahimDahyUX/Design-Quest`. `main` = `29cd60f` (2 commits, both "Add files via upload"). Work is on local branch `chore/repo-audit-organization`: exactly one organization commit on top of base `29cd60f` (the branch tip; a file cannot contain its own hash, so read it with `git log -1`). **Nothing has been pushed or merged**; `main` untouched.
+- `main` = `6f7125663524fa3d0492166c06b480344eebbb08`. Fix branch `fix/case001-p01-defects` is one commit on top of it (tip = `git log -1`; PR opened for review, **not merged**).
 
-## 4. Work completed this session / files changed
-- Audit only. Moved (git mv, history kept) into `evidence/`: `account1-baseline/`, `account2-handoff/`, `diffs/`, `merge-run-screenshots/`, `test-results/`, `test-scripts/`, `inventory-both-archives.csv` — this is the layout README/MERGE-REPORT/TEST-REPORT/FILE-MANIFEST already described. No app file touched. No file deleted.
-- `README.md`: corrected the Layout line (it pointed to a `reference/` folder that is not in the repo). Added this file.
-- `FILE-MANIFEST.md`: updated README row, added PROJECT-HANDOFF row, marked the 8 absent files as NOT PRESENT (original hashes kept as history). Verified: 128/128 present rows match; 0 mismatches.
+## 4. Work completed and files changed (P0-1 fixes, owner-approved proposal)
+- `app/js/screens-case.js` only (11 insertions, 9 deletions):
+  1. Inspection-drawer LIMIT section renders only when `interventionSubmitted` is true (Evaluation reachable). Evidence Review at Evaluation unchanged.
+  2. OPEN/CLOSED removed from the 3 feedback tickets (list line + drawer preview badge). Translation keys left in place.
+  3. Changing the hypothesis, or the supporting evidence, to a different value sets `interventionSubmitted = false` (collected evidence untouched; re-selecting the same hypothesis does not invalidate).
+- Cart drawer finding wording left unchanged (owner decision).
+- Docs/evidence: `docs/KNOWN-ISSUES.md` §A heading and `docs/TEST-REPORT.md` header note updated; results added under `evidence/test-results/post-fix-2026-12-04/`; `FILE-MANIFEST.md` reconciled.
 
-## 5. Tests executed (by me, this session) and results
-| Check | Result |
-|---|---|
-| `node --check` on all 6 JS files | PASS (syntax only, not a runtime test) |
-| HTTP smoke via `http.server`: index, 4 CSS, 6 JS | all 200 |
-| `assets/case001/store-product-a.jpg` | **404** (assets folder absent) |
-| FILE-MANIFEST SHA-256 + size check at closeout | 136 rows: 128 present and matching, 0 mismatches, 8 marked NOT PRESENT; no tracked file unlisted |
-- **Playwright/Chromium could not be installed here** (download blocked), so **no runtime/browser tests were run by me.**
-- The 226 pass / 8 fail (234 assertions) in `docs/TEST-REPORT.md` are a **previous session's** claims; I have not reproduced them. Their scripts are in `evidence/test-scripts/`.
+## 5. Tests executed and actual results (Chromium 158, 2026-12-04, EN+AR desktop/mobile as each suite defines)
+| Suite | Pass | Fail |
+|---|---|---|
+| suite3_p01 (the 3 defects + P1/P4) | 14 | 0 |
+| suite1_journey | 28 | 0 |
+| suite2_board | 60 | 0 |
+| suite3_resources | 32 | 0 |
+| suite3_lab | 52 | 0 |
+| suite3_transfer | 48 | 0 |
+| **Total** | **234** | **0** |
+- Before the fixes (same environment, `main`): suite3_p01 EN failed P2a, P2, P3, P5 (matches KNOWN-ISSUES §A).
+- Extra checks (`regress_extra_checks.log`): LIMIT visible again in drawers once submitted; same-hypothesis click keeps submission; supporting-evidence toggle invalidates; LIMIT hidden again after invalidation; drawers free of OPEN/CLOSED/LIMIT in AR-desktop and EN-mobile before Evaluation.
+- Behavior note: after invalidation, `#/case-001/evaluation` keeps its URL but renders the existing locked guard screen with a back link to Intervention (not a redirect).
+- Not tested: AR-mobile drawers (extra check), old-save migration, other browsers, screen readers, visual fidelity vs Figma.
 
-## 6. Known defects and blockers (documented in `docs/KNOWN-ISSUES.md`; not independently verified)
-- 8 failing assertions (suite3_p01): drawer LIMIT/judgment text before Evaluation; OPEN/CLOSED ticket badges; no downstream invalidation after hypothesis change (`interventionSubmitted` stays true).
-- `app/assets/` missing: 2 store images show "ASSET MISSING"; visual acceptance unverified (0/66 captures).
-- Principle text "reveal the full cost before commitment" not in the app (per BASELINE-REPORT) although approved in earlier decisions.
-- Fonts load from Google Fonts (offline layout differs). Guest session still accepted in `main.js` though stage-01 decision says account mandatory for MVP.
-- Unlisted/absent from repo: `docs/FINAL CASE SCRIPT f.pdf`, `reference/Research/*`, `reference/backups/*.zip`, `reference/opencode.json`.
-- **DOCX provenance (corrected):** the four `docs/*.docx` are genuine Word files (valid OOXML zip with `[Content_Types].xml` and `word/document.xml`; checked by me). The owner independently inspected the four actual DOCX files uploaded to the Project and confirmed they are genuine DOCX files, byte-for-byte identical (same SHA-256) to the repository copies. I could not reproduce that byte comparison myself: the Project-file copies exposed in my sandbox were text renderings, not the uploaded binaries, so my earlier statement that the uploads are Markdown files was wrong and is withdrawn. Text content of those renderings matched the repo files after normalization. No blocker remains on DOCX provenance.
-- Account 1 originals are only partly present; the 4 Case 001 areas (Investigation Resources, Evidence Board, Intervention Lab, Transfer) were not separately worked by Account 2.
-- Cases 006/008/009 still need Source Audit.
+## 6. Known defects and blockers
+- **Assets:** `app/assets/` missing; 2 store images show "ASSET MISSING" (owner to supply real images; never substitute).
+- Principle text "Reveal the full cost before commitment." (approved) not yet confirmed in app Summary; Learning Summary spec not verified.
+- Guest session still accepted in `main.js` although account is mandatory for MVP.
+- Fonts load from Google Fonts.
+- 8 files listed in `FILE-MANIFEST.md` are not in the repo (`docs/FINAL CASE SCRIPT f.pdf`, `reference/*`).
+- Cases 006/008/009 need Source Audit.
+- Test environment: real Chromium is available only via the `@sparticuz/chromium` npm package + a temp copy of `evidence/test-scripts/dq.py` with launch args `--no-sandbox --disable-gpu --single-process --no-zygote`; do not run two suites at once (port 4173).
 
 ## 7. Not yet completed
-- Runtime test reproduction; supplying real assets; the 3 failing P0-1 items; Final Case Script update to the 3-source structure; Learning Summary/principle wording in app; contrast audit, other browsers/devices, screen readers, old-save migration.
+- Everything visual/experiential: Figma fidelity, design system conformance, buttons/states, assets and placeholders, Intervention Lab, Transfer Lab, Evidence Board interaction quality, responsive behavior. The merge of the fix PR.
 
 ## 8. Decisions requiring user approval
-1. Approve/reject the `evidence/` reorganization and merge of this branch to `main`.
-2. ~~DOCX canonical version~~ — resolved: repo copies are byte-identical to the Project uploads (owner-verified, see §6).
-3. Board gate threshold (≥3 chars) and Account 2's carried-in choices (KNOWN-ISSUES §C).
-4. Whether editing the Board after submitting should force resubmission.
-5. Approval of Phase 1 / P0-1 (nothing is approved yet).
-6. Provide the missing assets, and the 8 absent files if they should live in the repo.
+1. Review/merge the P0-1 fix PR.
+2. Supply image assets (or confirm reserved placeholders).
+3. Direction of the UI audit findings (after the audit is delivered).
 
-## 9. Exact next task
-1. Owner: approve or reject the `evidence/` organization (§8.1) and answer §8.2. Apply `design-quest-audit.patch` or fetch `design-quest-audit.bundle`, or grant push access. Nothing else is pending for the repository.
-2. After approval, next milestone is **Case 001 — Surprise Cost**: (a) reproduce the defects in `docs/KNOWN-ISSUES.md` §A (drawer LIMIT text, OPEN/CLOSED badges, no downstream invalidation) and the missing-assets 404s; (b) record evidence for each; (c) write a minimal fix proposal with acceptance criteria; (d) **wait for approval before implementing**. Runtime reproduction needs an environment with Chromium (not installable in the previous Claude sandbox); scripts: `evidence/test-scripts/` with `DQ_APP=<abs path>/app`.
+## 9. Exact next approved action
+**Comprehensive Case 001 UI & implementation audit against the approved Figma reference** (Figma file `kf2SdoX3QZUoHc3uWFXpsn`, "Design Quest (Copy)"). Audit only — no redesign, no implementation. Cover: screen-level hierarchy/IA; frames, dimensions, layout, alignment, spacing, responsive behavior; Design System (type, color, spacing, cards, borders, icons, components); buttons and all states; inspection drawers, evidence presentation, feedback tickets, investigation interactions; all image/visual assets with intended position, size, aspect ratio and reserved placeholders. For each significant difference classify: **Keep / Improve (justified) / Rework (defect) / Add (missing)**. Provide screenshots (app vs Figma) and concrete comparisons. Preserve the identity: an interactive UX investigation (investigate, explore, connect evidence, evaluate hypotheses, decide), not a course or form/Next sequence. Deliver a structured audit; wait for approval of the direction before any implementation. Case 001 stays the only production priority.
 
 ## 10. Starting point for next Claude session
-Read this file, then `docs/KNOWN-ISSUES.md`. `git checkout chore/repo-audit-organization`. Confirm the owner's approval of §8.1 first. Do not start P0-2/P1 or Cases 002–009, and do not implement fixes, without explicit approval.
+Read this file, then `docs/KNOWN-ISSUES.md`. Check whether the fix PR is merged (`gh pr list`). Begin the audit above; do not implement visual changes or touch Cases 002–009 without approval.
